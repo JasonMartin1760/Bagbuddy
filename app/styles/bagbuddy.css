@@ -2484,3 +2484,61 @@ aside header h3 {
 .bb-pickup .bb-book__area .bb-btn {
   box-sizing: border-box;
 }
+
+/* ---------- Launch-ready: Coming soon bags + hero call/note ---------- */
+.bb-hero__bag-note {
+  color: rgb(255 255 255 / 0.92);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin: -0.35rem 0 0;
+  text-align: center;
+}
+
+.bb-hero__bag-note a {
+  color: var(--bb-yellow);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.bb-buybox__coming-soon {
+  background: #e5e2ee;
+  border-color: #d0cae0;
+  color: #5b5370;
+  cursor: not-allowed;
+  opacity: 0.9;
+  width: 100%;
+}
+
+.bb-buybox__coming-soon:hover {
+  transform: none;
+}
+
+.bb-buybox__notice {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.bb-buybox__notice p {
+  margin: 0;
+}
+
+.bb-badge {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 0.25rem 0 0.35rem;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+}
+
+.bb-badge--coming-soon {
+  background: var(--bb-purple-tint);
+  color: var(--bb-purple);
+}
+
+.bb-landing__call-row {
+  margin-top: 1rem;
+}

@@ -16,6 +16,7 @@ import {
   SITE,
   bagPickupStartingAt,
   pageTitle,
+  phoneHref,
 } from '~/config/site';
 import {TESTIMONIALS} from '~/config/testimonials';
 import {
@@ -95,17 +96,34 @@ export default function Homepage() {
           <div className="bb-hero__ctas">
             <Link
               className="bb-btn bb-btn--yellow bb-btn--lg"
-              to={BUY_BAG_PATH}
-            >
-              Buy a Dumpster Bag
-            </Link>
-            <Link
-              className="bb-btn bb-btn--outline-light bb-btn--lg"
               to={bookHref}
             >
               Schedule Bag Pickup
             </Link>
+            {SITE.phone ? (
+              <a
+                className="bb-btn bb-btn--outline-light bb-btn--lg"
+                href={phoneHref(SITE.phone)}
+              >
+                Call {SITE.phone}
+              </a>
+            ) : (
+              <Link
+                className="bb-btn bb-btn--outline-light bb-btn--lg"
+                to={BUY_BAG_PATH}
+              >
+                {SITE.bagsComingSoon
+                  ? 'Dumpster Bags (Coming Soon)'
+                  : 'Buy a Dumpster Bag'}
+              </Link>
+            )}
           </div>
+          {SITE.bagsComingSoon ? (
+            <p className="bb-hero__bag-note">
+              Bags coming soon — pickup available now for any filled dumpster
+              bag. <Link to={BUY_BAG_PATH}>View bag details →</Link>
+            </p>
+          ) : null}
           <div className="bb-hero__map">
             <ServiceMap
               highlightedArea={matchedArea}
@@ -146,7 +164,7 @@ export default function Homepage() {
                 ) : null}
                 {index === 0 ? (
                   <Link className="bb-step__link" to={BUY_BAG_PATH}>
-                    Buy a bag →
+                    {SITE.bagsComingSoon ? 'Bags coming soon →' : 'Buy a bag →'}
                   </Link>
                 ) : null}
                 {index === 2 ? (
@@ -251,12 +269,17 @@ export default function Homepage() {
           <div className="bb-cta-row bb-about__cta">
             <Link
               className="bb-btn bb-btn--purple bb-btn--lg"
+              to={bookHref}
+            >
+              Schedule Bag Pickup
+            </Link>
+            <Link
+              className="bb-btn bb-btn--outline bb-btn--lg"
               to={BUY_BAG_PATH}
             >
-              Buy a Dumpster Bag Now
-            </Link>
-            <Link className="bb-btn bb-btn--outline bb-btn--lg" to={bookHref}>
-              Schedule Bag Pickup
+              {SITE.bagsComingSoon
+                ? 'Dumpster Bags (Coming Soon)'
+                : 'Buy a Dumpster Bag Now'}
             </Link>
           </div>
         </div>

@@ -35,6 +35,13 @@ export const SITE = {
   phone: '(719) 419-2257' as string | null,
 
   /**
+   * When true, dumpster-bag purchase buttons are disabled ("Coming soon") in
+   * the storefront UI while pickup booking stays live. Flip to false once bags
+   * are in stock and ready to ship.
+   */
+  bagsComingSoon: true,
+
+  /**
    * TODO(Jason): Google review rating and count, e.g. 4.9 and 120.
    * While rating is null the trust bar is hidden.
    */
@@ -137,8 +144,11 @@ export interface NavItem {
 
 /** Main navigation (header and hamburger menu). */
 export const NAV_ITEMS: readonly NavItem[] = [
-  {label: 'Buy Bags', to: BUY_BAG_PATH},
   {label: 'Book a Pickup', to: BOOK_PICKUP_PATH},
+  {
+    label: SITE.bagsComingSoon ? 'Dumpster Bags (Coming Soon)' : 'Buy Bags',
+    to: BUY_BAG_PATH,
+  },
   {label: 'What’s allowed in the bag?', to: '/#allowed', menuOnly: true},
   {label: 'Where can I place the bag?', to: '/#placement', menuOnly: true},
   {

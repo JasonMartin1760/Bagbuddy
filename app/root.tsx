@@ -20,7 +20,9 @@ import {HEADER_QUERY} from '~/lib/fragments';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
 import bagBuddyStyles from '~/styles/bagbuddy.css?url';
+import {GoogleAdsTag} from './components/GoogleAdsTag';
 import {PageLayout} from './components/PageLayout';
+import {getGoogleAdsConfig} from './config/tracking';
 import {useEffect} from 'react';
 
 export type RootLoader = typeof loader;
@@ -101,6 +103,7 @@ export async function loader(args: Route.LoaderArgs) {
     ...deferredData,
     ...criticalData,
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+    googleAds: getGoogleAdsConfig(env),
     shop: getShopAnalytics({
       storefront,
       publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
@@ -220,6 +223,10 @@ export default function App() {
       shop={data.shop}
       consent={data.consent}
     >
+      <GoogleAdsTag
+        adsId={data.googleAds.adsId}
+        phoneConversionSendTo={data.googleAds.phoneConversionSendTo}
+      />
       <PageLayout {...data}>
         <Outlet />
       </PageLayout>
