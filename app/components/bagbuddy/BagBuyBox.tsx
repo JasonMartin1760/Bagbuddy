@@ -2,7 +2,9 @@ import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import type {OptimisticCartLineInput} from '@shopify/hydrogen';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
+import {Link} from 'react-router';
 import {formatUsd} from '~/config/pricing';
+import {BOOK_PICKUP_PATH, SITE} from '~/config/site';
 
 // The optional zip check only shows inside the bag sheet, so its code loads
 // after the page is up (or when the sheet opens), not with the page.
@@ -59,6 +61,34 @@ export function BagBuyBox({
     setShowZip(true);
     dialogRef.current?.showModal();
   }
+  if (SITE.bagsComingSoon) {
+    return (
+      <div className="product-form bb-buybox bb-buybox--coming-soon">
+        <div className="bb-buybox__actions">
+          <button
+            type="button"
+            className="bb-btn bb-btn--lg bb-buybox__coming-soon"
+            disabled
+          >
+            Coming soon
+          </button>
+        </div>
+        <div className="bb-notice bb-buybox__notice" role="status">
+          <p>
+            <strong>Bags coming soon — pickup available now.</strong> Already
+            have a filled dumpster bag? Book your crane-truck pickup today.
+          </p>
+          <Link
+            className="bb-btn bb-btn--yellow bb-btn--lg"
+            to={BOOK_PICKUP_PATH}
+          >
+            Schedule Bag Pickup
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   const available = !!variant?.availableForSale;
 
   const lines: OptimisticCartLineInput[] = variant

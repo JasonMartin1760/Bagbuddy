@@ -183,7 +183,10 @@ export default function BookPickup() {
                 {' · '}
               </>
             ) : null}
-            Need a bag? <Link to={BUY_BAG_PATH}>Buy one</Link>
+            Need a bag?{' '}
+            <Link to={BUY_BAG_PATH}>
+              {SITE.bagsComingSoon ? 'Bags coming soon' : 'Buy one'}
+            </Link>
           </p>
           <details className="bb-pickup__before">
             <summary>Before we arrive</summary>

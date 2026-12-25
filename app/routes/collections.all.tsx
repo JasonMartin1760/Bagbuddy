@@ -11,7 +11,7 @@ import {
   formatUsd,
   type ShopProductKind,
 } from '~/config/pricing';
-import {BOOK_PICKUP_PATH, pageTitle} from '~/config/site';
+import {BOOK_PICKUP_PATH, SITE, pageTitle} from '~/config/site';
 
 export const meta: Route.MetaFunction = () => {
   return [{title: pageTitle('Buy Bags')}];
@@ -76,10 +76,19 @@ export default function Collection() {
     <div className="bb-page">
       <section className="bb-page__hero">
         <div className="bb-container">
-          <h1>Buy Bags</h1>
+          <h1>{SITE.bagsComingSoon ? 'Dumpster Bags' : 'Buy Bags'}</h1>
           <p className="bb-lead">
-            Buy the bag, fill the bag, schedule pickup. Pickup is priced by zip
-            code: <Link to={BOOK_PICKUP_PATH}>check your area</Link>.
+            {SITE.bagsComingSoon ? (
+              <>
+                Bags coming soon — pickup available now. Already have a filled
+                bag? <Link to={BOOK_PICKUP_PATH}>Schedule bag pickup</Link>.
+              </>
+            ) : (
+              <>
+                Buy the bag, fill the bag, schedule pickup. Pickup is priced by
+                zip code: <Link to={BOOK_PICKUP_PATH}>check your area</Link>.
+              </>
+            )}
           </p>
         </div>
       </section>

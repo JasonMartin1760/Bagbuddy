@@ -7,7 +7,7 @@ import {
   FeeList,
 } from '~/components/bagbuddy/InfoBlocks';
 import {ContactSheet} from '~/components/ContactSheet';
-import {SITE, pageTitle} from '~/config/site';
+import {SITE, pageTitle, phoneHref} from '~/config/site';
 import {
   PRODUCT_PRICING,
   formatUsd,
@@ -106,6 +106,16 @@ export default function DumpsterBagPickupLanding() {
             <p className="bb-landing__prices">
               Pickup is {formatUsd(PICKUP.price)} in the Colorado Springs area.
             </p>
+          ) : null}
+          {SITE.phone ? (
+            <div className="bb-landing__call-row">
+              <a
+                className="bb-btn bb-btn--outline-light"
+                href={phoneHref(SITE.phone)}
+              >
+                Call or text {SITE.phone}
+              </a>
+            </div>
           ) : null}
 
           <CheckoutCard

@@ -6,6 +6,7 @@ import type {
 } from 'storefrontapi.generated';
 import {useVariantUrl} from '~/lib/variants';
 import {findProductPricing, formatUsd} from '~/config/pricing';
+import {SITE} from '~/config/site';
 
 /**
  * Product card. For Bag Buddy products (matched by handle or tag) the price
@@ -40,6 +41,9 @@ export function ProductItem({
         <ProductPlaceholderImage />
       )}
       <h3 className="bb-product-card__title">{product.title}</h3>
+      {pricing?.kind === 'dumpster-bag' && SITE.bagsComingSoon ? (
+        <span className="bb-badge bb-badge--coming-soon">Coming soon</span>
+      ) : null}
       <div className="bb-product-card__price">
         {pricing && pricing.price !== null ? (
           <>
