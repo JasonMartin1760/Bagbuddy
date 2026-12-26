@@ -411,7 +411,7 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
 .bb-hero__title-main {
   color: var(--bb-yellow);
   display: block;
-  font-size: clamp(3.1rem, 14.5vw, 6.5rem);
+  font-size: clamp(2.1rem, 11vw, 6.5rem);
   letter-spacing: 0;
   line-height: 1;
   text-shadow: 0 4px 0 rgb(20 10 50 / 0.35);
