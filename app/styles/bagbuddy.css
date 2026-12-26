@@ -1685,23 +1685,13 @@ aside header h3 {
 
 /* Dumpster bag pickup landing (/dumpster-bag-pickup) */
 .bb-landing-hero {
-  padding: 2rem 0 2.5rem;
+  padding: 1.1rem 0 1.75rem;
 }
 
 .bb-landing-hero h1 {
   font-size: clamp(2.1rem, 8.2vw, 3.6rem);
   line-height: 1.08;
   margin: 0 0 0.5rem;
-}
-
-.bb-landing__brand {
-  margin: 0.35rem 0 1.1rem;
-}
-
-.bb-landing__brand img {
-  display: block;
-  height: auto;
-  width: 92px;
 }
 
 .bb-landing__brand-line {
@@ -1803,7 +1793,7 @@ aside header h3 {
 
 @media (min-width: 48em) {
   .bb-landing-hero {
-    padding: 3rem 0 3.25rem;
+    padding: 2.5rem 0 3rem;
   }
 }
 
@@ -2552,4 +2542,62 @@ aside header h3 {
 
 .bb-landing__call-row {
   margin-top: 1rem;
+}
+
+/* Pickup landing: compact price line and booking buttons right under the
+   headline, so "Book pickup" is on screen when the page opens on a phone. */
+.bb-landing__compact-price {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.55rem 0 0.9rem;
+}
+
+.bb-landing__compact-price strong {
+  color: var(--bb-yellow);
+  font-weight: 800;
+}
+
+.bb-landing__compact-brand {
+  display: block;
+}
+
+.bb-landing__book-top {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: start;
+  margin: 0 0 1.25rem;
+  max-width: 36rem;
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.bb-landing__book-top .bb-buy,
+.bb-landing__book-top .bb-buy .bb-btn,
+.bb-landing__book-top .bb-landing__call {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.bb-landing__book-top .bb-buy .bb-btn {
+  font-size: 1.15rem;
+}
+
+.bb-landing__book-top .bb-landing__call {
+  white-space: nowrap;
+}
+
+.bb-landing-hero .bb-landing__area-line {
+  margin-top: 0.25rem;
+}
+
+.bb-landing__fallback--hero {
+  color: #fff;
+  margin: 0;
+}
+
+@media (min-width: 48em) {
+  .bb-landing__book-top {
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    justify-items: stretch;
+  }
 }
