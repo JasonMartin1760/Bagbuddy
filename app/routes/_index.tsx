@@ -94,10 +94,7 @@ export default function Homepage() {
             ) : null}
           </div>
           <div className="bb-hero__ctas">
-            <Link
-              className="bb-btn bb-btn--yellow bb-btn--lg"
-              to={bookHref}
-            >
+            <Link className="bb-btn bb-btn--yellow bb-btn--lg" to={bookHref}>
               Schedule Bag Pickup
             </Link>
             <Link
@@ -260,7 +257,9 @@ export default function Homepage() {
 
       {/* Trust bar (PDF) renders once SITE.googleRating is set. */}
       <TrustBar />
-      <Testimonials />
+      {/* Sample reviews stay hidden until real reviews replace them
+          (set TESTIMONIALS.placeholder to false in app/config/testimonials.ts). */}
+      {TESTIMONIALS.placeholder ? null : <Testimonials />}
 
       <section className="bb-section" id="about" aria-labelledby="about-title">
         <div className="bb-container bb-about">
@@ -277,10 +276,7 @@ export default function Homepage() {
           <AboutSignature />
           <TruckPhoto className="bb-about__photo" />
           <div className="bb-cta-row bb-about__cta">
-            <Link
-              className="bb-btn bb-btn--purple bb-btn--lg"
-              to={bookHref}
-            >
+            <Link className="bb-btn bb-btn--purple bb-btn--lg" to={bookHref}>
               Schedule Bag Pickup
             </Link>
             <Link

@@ -101,7 +101,9 @@ export default function DumpsterBagPickupLanding() {
                 Springs
               </>
             ) : null}
-            <span className="bb-landing__compact-brand">Any brand, any size</span>
+            <span className="bb-landing__compact-brand">
+              Any brand, any size
+            </span>
           </p>
 
           {/* The real booking start button (extras + hazmat step, then
@@ -278,7 +280,10 @@ function BookPickupStart({
 
   if (!variantId) {
     return (
-      <p className="bb-landing__fallback bb-landing__fallback--hero" role="status">
+      <p
+        className="bb-landing__fallback bb-landing__fallback--hero"
+        role="status"
+      >
         Online checkout isn&rsquo;t available right now.
       </p>
     );
@@ -311,15 +316,6 @@ function CheckoutCard({pricing}: {pricing: ProductPricing}) {
           </p>
         ) : null}
         <p className="bb-landing__window">{SITE.pickupPromise}</p>
-
-        <a
-          className="bb-btn bb-btn--yellow bb-btn--lg"
-          href={`#${CHECKOUT_ID}`}
-          onClick={scrollToCheckout}
-        >
-          Book pickup
-          {pricing.price !== null ? ` — ${formatUsd(pricing.price)}` : ''}
-        </a>
 
         <div className="bb-landing__contacts">
           <ContactSheet
