@@ -100,6 +100,16 @@ export default function Homepage() {
             >
               Schedule Bag Pickup
             </Link>
+            <Link
+              className="bb-btn bb-btn--outline-light bb-btn--lg bb-hero__buy"
+              to={BUY_BAG_PATH}
+            >
+              Buy a Bag
+              {bag.price !== null ? ` — ${formatUsd(bag.price)}` : ''}
+              {SITE.bagsComingSoon ? (
+                <span className="bb-hero__soon">Coming soon</span>
+              ) : null}
+            </Link>
             {SITE.phone ? (
               <a
                 className="bb-btn bb-btn--outline-light bb-btn--lg"

@@ -2601,3 +2601,30 @@ aside header h3 {
     justify-items: stretch;
   }
 }
+
+/* Homepage hero: secondary "Buy a Bag" button under Schedule Bag Pickup,
+   with a small "Coming soon" pill while SITE.bagsComingSoon is true. */
+.bb-hero__buy {
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+}
+
+.bb-hero__soon {
+  background: var(--bb-yellow);
+  border-radius: 999px;
+  color: var(--bb-purple-darker);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  padding: 0.28rem 0.5rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 56em) {
+  /* Three buttons stacked in priority order: Schedule, Buy a Bag, Call. */
+  .bb-hero__ctas {
+    grid-template-columns: minmax(0, 320px);
+  }
+}
