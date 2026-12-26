@@ -63,7 +63,7 @@ export const HOW_IT_WORKS = [
 export const WHY_DUMPSTER_BAG = {
   title: 'Why Choose a Dumpster Bag?',
   intro:
-    'A traditional metal dumpster comes with a rental window, a delivery appointment and sometimes a permit. A dumpster bag works around your schedule instead.',
+    'A traditional metal dumpster comes with a rental window, a scheduled drop-off and sometimes a permit. A dumpster bag works around your schedule instead.',
   points: [
     'Get it when you need it: buy a bag and start filling, with no rental clock running.',
     'Fill it at your own pace, whether that takes a weekend or a few weeks.',

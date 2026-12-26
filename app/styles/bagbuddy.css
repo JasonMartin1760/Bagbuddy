@@ -2628,3 +2628,14 @@ aside header h3 {
     grid-template-columns: minmax(0, 320px);
   }
 }
+
+/* Bag page: sold-out buttons should look disabled (they are type=button). */
+.bb-buybox .bb-btn:disabled,
+.bb-buybox .bb-btn:disabled:hover {
+  background: #e5e2ee;
+  border-color: #d0cae0;
+  box-shadow: none;
+  color: #5c5670;
+  cursor: not-allowed;
+  transform: none;
+}

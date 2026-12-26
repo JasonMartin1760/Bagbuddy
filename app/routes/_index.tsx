@@ -38,7 +38,7 @@ export const meta: Route.MetaFunction = () => {
     {title: pageTitle('Dumpster Bag Pickup in Colorado Springs')},
     {
       name: 'description',
-      content: `Buy a ${SITE.bagSize.dims} dumpster bag that holds ${SITE.bagSize.capacity}, fill it on your own time and book a pickup. Serving Colorado Springs (El Paso County) and Woodland Park (Teller County).`,
+      content: `Buy a ${SITE.bagSize.dims} dumpster bag that holds ${SITE.bagSize.capacity}, fill it on your own time and book a pickup. Serving Colorado Springs and the surrounding area.`,
     },
   ];
 };

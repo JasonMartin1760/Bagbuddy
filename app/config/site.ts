@@ -39,7 +39,7 @@ export const SITE = {
    * the storefront UI while pickup booking stays live. Flip to false once bags
    * are in stock and ready to ship.
    */
-  bagsComingSoon: true,
+  bagsComingSoon: false,
 
   /**
    * TODO(Jason): Google review rating and count, e.g. 4.9 and 120.
