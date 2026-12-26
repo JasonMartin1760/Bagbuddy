@@ -93,7 +93,25 @@ export default function DumpsterBagPickupLanding() {
         aria-label="Dumpster bag pickup"
       >
         <div className="bb-container">
-          <h1>Dumpster Bag Pickup Service</h1>
+          <h1>Dumpster Bag &amp; Bagster® Pickup Service</h1>
+          <p className="bb-landing__brand">
+            <picture>
+              <source
+                srcSet="/images/bagbuddy-logo-white.avif"
+                type="image/avif"
+              />
+              <source
+                srcSet="/images/bagbuddy-logo-white.webp"
+                type="image/webp"
+              />
+              <img
+                src="/images/bagbuddy-logo-white.png"
+                alt={SITE.name}
+                width={640}
+                height={304}
+              />
+            </picture>
+          </p>
           <p className="bb-landing__brand-line">Any brand, any size</p>
           <p className="bb-landing__area-line">
             Colorado Springs and surrounding metro area

@@ -194,23 +194,21 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
 }
 
 /* ---------- Header ---------- */
-/* Row 1: full logo. Row 2: phone (left), cart + menu (right); desktop adds
-   the nav links in the middle of row 2. The header is still ~220px tall
-   because of the big logo, so it scrolls with the page instead of
-   staying stuck over the content. */
+/* One compact row: small logo top-left, phone + cart + menu on the right;
+   desktop adds the nav links in the middle. The logo stays small so the
+   page's own headline is the first thing people read. */
 .header.bb-header {
   align-items: center;
   background: #fff;
   border-bottom: 1px solid #ece8f6;
   box-shadow: 0 2px 10px rgb(36 22 80 / 0.06);
   display: grid;
-  gap: 0.5rem 0.75rem;
-  grid-template-areas:
-    'logo logo'
-    'call actions';
-  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  grid-template-areas: 'logo call actions';
+  grid-template-columns: auto minmax(0, 1fr) auto;
   height: auto;
-  padding: 0.6rem 0.75rem 0.6rem;
+  min-height: 56px;
+  padding: 0.3rem 0.75rem;
   position: relative;
   z-index: 10;
 }
@@ -218,9 +216,8 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
 .bb-header__logo {
   display: block;
   grid-area: logo;
-  justify-self: center;
-  max-width: 310px;
-  width: 100%;
+  justify-self: start;
+  width: 84px;
 }
 
 .bb-header__logo img {
@@ -230,7 +227,6 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   width: 100%;
 }
 
-/* Phone: small outline button so it doesn't compete with the hero buttons. */
 .bb-header__call.bb-btn--call {
   background: transparent;
   border: 1.5px solid #d9d1f0;
@@ -241,7 +237,7 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   font-weight: 700;
   gap: 0.35rem;
   grid-area: call;
-  justify-self: start;
+  justify-self: end;
   min-height: 40px;
   padding: 0.35rem 0.8rem;
 }
@@ -326,16 +322,13 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
 
 @media (min-width: 64em) {
   .header.bb-header {
-    column-gap: 2rem;
-    grid-template-areas:
-      'logo logo logo'
-      'call nav actions';
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    padding: 0.75rem 2rem 0.75rem;
+    column-gap: 1.5rem;
+    grid-template-areas: 'logo nav call actions';
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    padding: 0.4rem 2rem;
   }
   .bb-header__logo {
-    max-width: 340px;
-    width: 340px;
+    width: 104px;
   }
   .bb-nav--desktop {
     grid-area: nav;
@@ -405,25 +398,32 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   text-align: center;
 }
 
-/* Centered two-line headline: big white "Dumpster bags." over a smaller
-   brand-yellow line. */
+/* Centered tagline, the visual centerpiece of the homepage: very large
+   bold yellow "Dumpster bags." over a large white second line, on the
+   purple hero band. Everything else in the hero is secondary. */
 .bb-hero__title {
   color: #fff;
-  line-height: 1.08;
-  margin: 0.35rem auto 0.7rem;
+  line-height: 1.02;
+  margin: 0.25rem auto 1rem;
   text-wrap: balance;
 }
 
 .bb-hero__title-main {
+  color: var(--bb-yellow);
   display: block;
-  font-size: clamp(2.3rem, 10vw, 4rem);
+  font-size: clamp(3.1rem, 14.5vw, 6.5rem);
+  letter-spacing: 0;
+  line-height: 1;
+  text-shadow: 0 4px 0 rgb(20 10 50 / 0.35);
 }
 
 .bb-hero__title-sub {
-  color: var(--bb-yellow);
+  color: #fff;
   display: block;
-  font-size: clamp(1.35rem, 5.6vw, 2.2rem);
-  margin-top: 0.3rem;
+  font-size: clamp(1.75rem, 7.6vw, 3.4rem);
+  line-height: 1.08;
+  margin-top: 0.55rem;
+  text-shadow: 0 3px 0 rgb(20 10 50 / 0.3);
   text-wrap: balance;
 }
 
@@ -1689,8 +1689,19 @@ aside header h3 {
 }
 
 .bb-landing-hero h1 {
-  font-size: clamp(1.85rem, 7vw, 3rem);
+  font-size: clamp(2.1rem, 8.2vw, 3.6rem);
+  line-height: 1.08;
   margin: 0 0 0.5rem;
+}
+
+.bb-landing__brand {
+  margin: 0.35rem 0 1.1rem;
+}
+
+.bb-landing__brand img {
+  display: block;
+  height: auto;
+  width: 92px;
 }
 
 .bb-landing__brand-line {

@@ -21,9 +21,8 @@ type Viewport = 'desktop' | 'mobile';
 
 /**
  * Site-wide header (Jason's layout):
- * - row 1: the full logo (with its baked-in tagline), centered
- * - row 2: phone number on the left, cart + menu side by side on the right;
- *   on desktop the nav links sit in the middle of this row
+ * - one compact row: small logo in the top-left corner, phone number,
+ *   cart and menu on the right; on desktop the nav links sit in the middle
  */
 export function Header({cart}: HeaderProps) {
   return (
