@@ -217,14 +217,31 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   display: block;
   grid-area: logo;
   justify-self: start;
-  width: 84px;
+  /* Height matches the header call button (min-height 40px). */
+  height: 40px;
+  width: auto;
+}
+
+.bb-header__logo picture {
+  display: block;
+  height: 100%;
 }
 
 .bb-header__logo img {
   border-radius: 0;
   display: block;
-  height: auto;
-  width: 100%;
+  height: 100%;
+  width: auto;
+}
+
+/* Phones narrower than 390px: tighten side padding and gaps so the
+   wider no-tagline logo and the call button don't overlap. */
+@media (max-width: 389px) {
+  .header.bb-header {
+    gap: 0.3rem;
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
 }
 
 .bb-header__call.bb-btn--call {
@@ -245,6 +262,14 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
 .bb-header__call.bb-btn--call:hover {
   background: var(--bb-purple-tint);
   border-color: var(--bb-purple);
+}
+
+@media (max-width: 374px) {
+  .bb-header__call.bb-btn--call {
+    gap: 0.25rem;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
 }
 
 .bb-header__call svg {
@@ -326,9 +351,6 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
     grid-template-areas: 'logo nav call actions';
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     padding: 0.4rem 2rem;
-  }
-  .bb-header__logo {
-    width: 104px;
   }
   .bb-nav--desktop {
     grid-area: nav;
