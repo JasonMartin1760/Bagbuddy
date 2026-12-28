@@ -19,28 +19,41 @@ interface HeaderProps {
 
 type Viewport = 'desktop' | 'mobile';
 
+// Header logo (both without the tagline). Switch versions by changing this one line:
+// 'color' = original purple and yellow logo, 'purple' = all-purple logo.
+const HEADER_LOGO: 'color' | 'purple' = 'purple';
+const HEADER_LOGOS = {
+  color: {name: 'bagbuddy-logo-color-notag', width: 640, height: 273},
+  purple: {name: 'bagbuddy-logo-purple', width: 640, height: 272},
+} as const;
+
 /**
  * Site-wide header (Jason's layout):
- * - one compact row: small logo in the top-left corner, phone number,
- *   cart and menu on the right; on desktop the nav links sit in the middle
+ * - one compact row: logo in the top-left corner, cart and menu on the
+ *   right; on desktop the nav links sit in the middle
  */
 export function Header({cart}: HeaderProps) {
   return (
     <header className="header bb-header">
       <Link prefetch="intent" to="/" className="bb-header__logo">
         <picture>
-          <source srcSet="/images/bagbuddy-logo-purple.avif" type="image/avif" />
-          <source srcSet="/images/bagbuddy-logo-purple.webp" type="image/webp" />
+          <source
+            srcSet={`/images/${HEADER_LOGOS[HEADER_LOGO].name}.avif`}
+            type="image/avif"
+          />
+          <source
+            srcSet={`/images/${HEADER_LOGOS[HEADER_LOGO].name}.webp`}
+            type="image/webp"
+          />
           <img
-            src="/images/bagbuddy-logo-purple.png"
-            alt={`${SITE.name}: ${SITE.tagline}`}
-            width={640}
-            height={272}
+            src={`/images/${HEADER_LOGOS[HEADER_LOGO].name}.png`}
+            alt={SITE.name}
+            width={HEADER_LOGOS[HEADER_LOGO].width}
+            height={HEADER_LOGOS[HEADER_LOGO].height}
             fetchPriority="high"
           />
         </picture>
       </Link>
-      <CallButton className="bb-header__call" />
       <HeaderMenu viewport="desktop" />
       <div className="bb-header__actions">
         <CartToggle cart={cart} />

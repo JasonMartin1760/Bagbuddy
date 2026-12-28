@@ -16,6 +16,7 @@ import {
   SITE,
   bagPickupStartingAt,
   pageTitle,
+  phoneHref,
 } from '~/config/site';
 import {TESTIMONIALS} from '~/config/testimonials';
 import {
@@ -106,6 +107,14 @@ export default function Homepage() {
                 <span className="bb-hero__soon">Coming soon</span>
               ) : null}
             </Link>
+            {SITE.phone ? (
+              <a
+                className="bb-btn bb-btn--outline-light bb-btn--lg"
+                href={phoneHref(SITE.phone)}
+              >
+                Call {SITE.phone}
+              </a>
+            ) : null}
           </div>
           {SITE.bagsComingSoon ? (
             <p className="bb-hero__bag-note">

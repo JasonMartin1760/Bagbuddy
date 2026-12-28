@@ -194,9 +194,8 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
 }
 
 /* ---------- Header ---------- */
-/* One compact row: small logo top-left, phone + cart + menu on the right;
-   desktop adds the nav links in the middle. The logo stays small so the
-   page's own headline is the first thing people read. */
+/* One compact row: logo top-left, cart + menu on the right;
+   desktop adds the nav links in the middle. */
 .header.bb-header {
   align-items: center;
   background: #fff;
@@ -204,8 +203,8 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   box-shadow: 0 2px 10px rgb(36 22 80 / 0.06);
   display: grid;
   gap: 0.5rem;
-  grid-template-areas: 'logo call actions';
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'logo actions';
+  grid-template-columns: minmax(0, 1fr) auto;
   height: auto;
   min-height: 56px;
   padding: 0.3rem 0.75rem;
@@ -217,8 +216,8 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   display: block;
   grid-area: logo;
   justify-self: start;
-  /* About 10% taller than the header call button (40px), per Jason. */
-  height: 44px;
+  /* 20% bigger than the previous 44px logo, per Jason. */
+  height: 53px;
   width: auto;
 }
 
@@ -234,55 +233,11 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   width: auto;
 }
 
-/* Phones narrower than 390px: tighten side padding and gaps so the
-   wider no-tagline logo and the call button don't overlap. */
-@media (max-width: 389px) {
-  .header.bb-header {
-    gap: 0.3rem;
-    padding-left: 0.4rem;
-    padding-right: 0.4rem;
-  }
-}
-
-/* Very narrow phones: drop the logo back to the call button height so
-   nothing overlaps. */
+/* Very narrow phones: 20% bigger than the previous 40px logo. */
 @media (max-width: 374px) {
   .bb-header__logo {
-    height: 40px;
+    height: 48px;
   }
-}
-
-.bb-header__call.bb-btn--call {
-  background: transparent;
-  border: 1.5px solid #d9d1f0;
-  box-shadow: none;
-  box-sizing: border-box;
-  color: var(--bb-purple);
-  font-size: 0.82rem;
-  font-weight: 700;
-  gap: 0.25rem;
-  grid-area: call;
-  justify-self: end;
-  min-height: 38px;
-  padding: 0.3rem 0.6rem;
-}
-
-.bb-header__call.bb-btn--call:hover {
-  background: var(--bb-purple-tint);
-  border-color: var(--bb-purple);
-}
-
-@media (max-width: 374px) {
-  .bb-header__call.bb-btn--call {
-    gap: 0.25rem;
-    padding-left: 0.45rem;
-    padding-right: 0.45rem;
-  }
-}
-
-.bb-header__call svg {
-  height: 15px;
-  width: 15px;
 }
 
 .bb-header__actions {
@@ -330,6 +285,17 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   position: relative;
 }
 
+/* Cart and menu icons 20% bigger, per Jason. */
+.bb-header__cart svg {
+  height: 29px;
+  width: 29px;
+}
+
+.bb-header__menu svg {
+  height: 31px;
+  width: 31px;
+}
+
 .bb-header__cart-count {
   background: var(--bb-yellow);
   border-radius: 999px;
@@ -356,8 +322,8 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
 @media (min-width: 64em) {
   .header.bb-header {
     column-gap: 1.5rem;
-    grid-template-areas: 'logo nav call actions';
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'logo nav actions';
+    grid-template-columns: auto minmax(0, 1fr) auto;
     padding: 0.4rem 2rem;
   }
   .bb-nav--desktop {
@@ -2737,9 +2703,6 @@ body {
 }
 .bb-btn--lg {
   font-size: 1.125rem;
-}
-.bb-header__call.bb-btn--call {
-  font-size: 0.92rem;
 }
 .bb-btn.bb-specific-day__btn,
 .bb-btn.bb-specific-day__btn--small {
