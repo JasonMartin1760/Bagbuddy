@@ -107,6 +107,12 @@ export async function loader(args: Route.LoaderArgs) {
     ...deferredData,
     ...criticalData,
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+    // Shopify's checkout host, used for cart permalinks (falls back to the
+    // myshopify store domain, which serves the same checkout).
+    checkoutDomain:
+      env.PUBLIC_CHECKOUT_DOMAIN ||
+      env.PUBLIC_STORE_DOMAIN ||
+      'ubfvrt-e0.myshopify.com',
     googleAds: getGoogleAdsConfig(env),
     shop: getShopAnalytics({
       storefront,

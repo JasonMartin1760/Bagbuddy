@@ -2915,18 +2915,8 @@ body {
   margin: 0.25rem 0 0.35rem;
 }
 
-/* Bag sheet: friendly note shown after a shopper tries to buy while bags are restocking. */
-.bb-buybox__restock {
-  font-weight: 700;
-  margin: 0.75rem 0 0;
-  text-align: center;
-}
-.bb-buybox__restock a {
-  white-space: nowrap;
-}
-
 /* Bag sheet on phones: let the zip input shrink so the sheet content
-   (including the restocking note) fits without sideways scrolling. */
+   fits without sideways scrolling. */
 .bb-bag-sheet__inner > * {
   min-width: 0;
 }
