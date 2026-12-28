@@ -2,8 +2,7 @@ import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import type {OptimisticCartLineInput} from '@shopify/hydrogen';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
-import {Link, useRouteLoaderData} from 'react-router';
-import type {RootLoader} from '~/root';
+import {Link} from 'react-router';
 import {formatUsd} from '~/config/pricing';
 import {BOOK_PICKUP_PATH, SITE} from '~/config/site';
 import {BAG_CHECKOUT_ADDRESS_ATTRIBUTE} from '~/components/bagbuddy/DriverNotes';
@@ -41,7 +40,6 @@ export function BagBuyBox({
   unitPrice: number | null;
 }) {
   const {open} = useAside();
-  const rootData = useRouteLoaderData<RootLoader>('root');
   const [quantity, setQuantity] = useState(1);
   const [mode, setMode] = useState<'checkout' | 'cart'>('checkout');
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -98,11 +96,11 @@ export function BagBuyBox({
   // Shopify's own checkout shows that the bag isn't available.
   const hasVariant = !!variant;
   const canAdd = !!variant?.availableForSale;
-  const checkoutDomain = (
-    rootData?.checkoutDomain || 'ubfvrt-e0.myshopify.com'
-  ).replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  // Go through our own site's cart permalink route (/cart/<variant>:<qty>),
+  // which creates the cart with the Storefront API and redirects to Shopify
+  // checkout. Shopify's checkout then shows that the bag isn't available.
   const shopifyCartPermalink = variant
-    ? `https://${checkoutDomain}/cart/${variant.id.split('/').pop()}:${quantity}`
+    ? `/cart/${variant.id.split('/').pop()}:${quantity}`
     : null;
 
   const lines: OptimisticCartLineInput[] = variant
@@ -202,7 +200,8 @@ export function BagBuyBox({
             </AddToCartButton>
           ) : (
             // Shopify inventory is 0, so the Storefront cart can't add it.
-            // Send the shopper to Shopify checkout with the bag instead.
+            // Send the shopper through our site's cart link to Shopify
+            // checkout with the bag instead.
             <a
               className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
               href={shopifyCartPermalink ?? undefined}
