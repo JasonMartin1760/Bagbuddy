@@ -218,6 +218,7 @@ function ShopifyProduct({
               mainVariant={{...selectedVariant, selectedVariant}}
               feeVariants={feeVariants}
               mainAttributeKey="Add-on items reviewed"
+              showDriverNotes
               goTo="checkout"
               startLabel="Schedule pickup"
               submitLabel="Continue to checkout"

@@ -3,6 +3,12 @@ import type {OptimisticCartLineInput} from '@shopify/hydrogen';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {ADDITIONAL_FEES, formatUsd} from '~/config/pricing';
 import type {FeeVariant} from '~/lib/feeVariants';
+import {
+  DriverNotesField,
+  driverNotesAttributes,
+  CHECKOUT_ADDRESS_ATTRIBUTE,
+  CHECKOUT_ADDRESS_NOTE,
+} from '~/components/bagbuddy/DriverNotes';
 
 type MainVariant = {
   id: string;
@@ -27,7 +33,9 @@ const SHORT_FEE_LABEL: Record<string, string> = {
  *   3. "One last check" (required hazmat checkbox + total) -> Go to checkout
  * Adds the pickup and any fee lines to the cart and goes straight to Shopify
  * checkout. The pickup line records "Add-on items reviewed" and "No hazardous
- * materials confirmed", same as the older fees step.
+ * materials confirmed", same as the older fees step. The last screen also
+ * has an optional "Notes for the driver" box, saved on the pickup line as
+ * "Notes for the driver" when filled in.
  */
 export function PickupSteps({
   mainVariant,
@@ -45,9 +53,11 @@ export function PickupSteps({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const hazardId = useId();
+  const notesId = useId();
   const [screen, setScreen] = useState<2 | 3>(2);
   const [noHazards, setNoHazards] = useState(false);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
+  const [driverNotes, setDriverNotes] = useState('');
 
   function open() {
     setScreen(2);
@@ -82,6 +92,8 @@ export function PickupSteps({
       attributes: [
         {key: 'Add-on items reviewed', value: 'Yes'},
         {key: 'No hazardous materials confirmed', value: 'Yes'},
+        CHECKOUT_ADDRESS_ATTRIBUTE,
+        ...driverNotesAttributes(driverNotes),
       ],
     },
     ...fees
@@ -199,12 +211,18 @@ export function PickupSteps({
                 See what&rsquo;s not allowed
               </a>
             </p>
+            <DriverNotesField
+              id={notesId}
+              value={driverNotes}
+              onChange={setDriverNotes}
+            />
             {pickupPrice !== null ? (
               <p className="bb-pickup-steps__total">
                 Pickup {formatUsd(pickupPrice)} + extras {formatUsd(extras)} ={' '}
                 <strong>{formatUsd(pickupPrice + extras)}</strong>
               </p>
             ) : null}
+            <p className="bb-checkout-address-note">{CHECKOUT_ADDRESS_NOTE}</p>
             <div className="bb-fees-step__actions">
               <AddToCartButton
                 className="bb-btn bb-btn--yellow bb-btn--lg"

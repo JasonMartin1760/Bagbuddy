@@ -5,6 +5,7 @@ import {useAside} from '~/components/Aside';
 import {Link} from 'react-router';
 import {formatUsd} from '~/config/pricing';
 import {BOOK_PICKUP_PATH, SITE} from '~/config/site';
+import {BAG_CHECKOUT_ADDRESS_ATTRIBUTE} from '~/components/bagbuddy/DriverNotes';
 
 // The optional zip check only shows inside the bag sheet, so its code loads
 // after the page is up (or when the sheet opens), not with the page.
@@ -92,7 +93,14 @@ export function BagBuyBox({
   const available = !!variant?.availableForSale;
 
   const lines: OptimisticCartLineInput[] = variant
-    ? [{merchandiseId: variant.id, quantity, selectedVariant: variant}]
+    ? [
+        {
+          merchandiseId: variant.id,
+          quantity,
+          selectedVariant: variant,
+          attributes: [BAG_CHECKOUT_ADDRESS_ATTRIBUTE],
+        },
+      ]
     : [];
   const total =
     unitPrice !== null ? ` · ${formatUsd(unitPrice * quantity)}` : '';
