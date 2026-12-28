@@ -136,7 +136,7 @@ export default function Homepage() {
               highlightedArea={matchedArea}
               footer={
                 <ZipChecker
-                  heading="Do we serve your area?"
+                  heading="Please confirm we serve your area"
                   headingLevel="h2"
                   variant="banner"
                   onAreaChange={setMatch}
