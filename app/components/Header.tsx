@@ -29,13 +29,13 @@ export function Header({cart}: HeaderProps) {
     <header className="header bb-header">
       <Link prefetch="intent" to="/" className="bb-header__logo">
         <picture>
-          <source srcSet="/images/bagbuddy-logo-color.avif" type="image/avif" />
-          <source srcSet="/images/bagbuddy-logo-color.webp" type="image/webp" />
+          <source srcSet="/images/bagbuddy-logo-purple.avif" type="image/avif" />
+          <source srcSet="/images/bagbuddy-logo-purple.webp" type="image/webp" />
           <img
-            src="/images/bagbuddy-logo-color.png"
+            src="/images/bagbuddy-logo-purple.png"
             alt={`${SITE.name}: ${SITE.tagline}`}
             width={640}
-            height={305}
+            height={272}
             fetchPriority="high"
           />
         </picture>
