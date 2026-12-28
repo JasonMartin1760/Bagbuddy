@@ -90,6 +90,10 @@ export const meta: Route.MetaFunction = ({matches}) => {
   return hasChildTitle ? [] : [{title: pageTitle()}];
 };
 
+const SITE_URL = 'https://bagbuddydumpsters.com';
+const DEFAULT_DESCRIPTION =
+  'Dumpster bag pickup in Colorado Springs. Already have a filled dumpster bag? Book a crane-truck pickup online, or buy a dumpster bag.';
+
 export async function loader(args: Route.LoaderArgs) {
   // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData(args);
@@ -181,6 +185,23 @@ export function Layout({children}: {children?: React.ReactNode}) {
           crossOrigin="anonymous"
         />
         <meta name="theme-color" content="#472F92" />
+        {/* Social share tags (Open Graph / Twitter) for every page. */}
+        <meta property="og:site_name" content="Bag Buddy Dumpsters" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={pageTitle()} />
+        <meta property="og:description" content={DEFAULT_DESCRIPTION} />
+        <meta
+          property="og:image"
+          content={`${SITE_URL}/images/bagbuddy-logo-color.png`}
+        />
+        <meta property="og:image:alt" content="Bag Buddy Dumpsters logo" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={pageTitle()} />
+        <meta name="twitter:description" content={DEFAULT_DESCRIPTION} />
+        <meta
+          name="twitter:image"
+          content={`${SITE_URL}/images/bagbuddy-logo-color.png`}
+        />
         <Meta />
         <Links />
       </head>

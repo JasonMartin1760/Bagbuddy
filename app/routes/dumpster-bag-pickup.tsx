@@ -93,8 +93,38 @@ export default function DumpsterBagPickupLanding() {
         aria-label="Dumpster bag pickup"
       >
         <div className="bb-container">
-          <h1>Dumpster Bag Pickup Service</h1>
-          <p className="bb-landing__brand-line">Any brand, any size</p>
+          <h1>Dumpster Bag &amp; Bagster® Pickup Service</h1>
+          <p className="bb-landing__compact-price">
+            {PICKUP.price !== null ? (
+              <>
+                <strong>{formatUsd(PICKUP.price)} pickup</strong>, Colorado
+                Springs
+              </>
+            ) : null}
+            <span className="bb-landing__compact-brand">
+              Any brand, any size
+            </span>
+          </p>
+
+          {/* The real booking start button (extras + hazmat step, then
+              checkout), lifted to the top so it shows without scrolling. */}
+          <div className="bb-landing__book-top" id={CHECKOUT_ID}>
+            <BookPickupStart
+              pricing={PICKUP}
+              variantId={variantId}
+              variantAvailable={variantAvailable}
+              feeVariants={feeVariants}
+            />
+            {SITE.phone ? (
+              <a
+                className="bb-btn bb-btn--outline-light bb-btn--lg bb-landing__call"
+                href={phoneHref(SITE.phone)}
+              >
+                Call or text {SITE.phone}
+              </a>
+            ) : null}
+          </div>
+
           <p className="bb-landing__area-line">
             Colorado Springs and surrounding metro area
           </p>
@@ -102,28 +132,8 @@ export default function DumpsterBagPickupLanding() {
             Already have a filled dumpster bag, like the Bagster®? Book your
             pickup online in minutes.
           </p>
-          {PICKUP.price !== null ? (
-            <p className="bb-landing__prices">
-              Pickup is {formatUsd(PICKUP.price)} in the Colorado Springs area.
-            </p>
-          ) : null}
-          {SITE.phone ? (
-            <div className="bb-landing__call-row">
-              <a
-                className="bb-btn bb-btn--outline-light"
-                href={phoneHref(SITE.phone)}
-              >
-                Call or text {SITE.phone}
-              </a>
-            </div>
-          ) : null}
 
-          <CheckoutCard
-            pricing={PICKUP}
-            variantId={variantId}
-            variantAvailable={variantAvailable}
-            feeVariants={feeVariants}
-          />
+          <CheckoutCard pricing={PICKUP} />
         </div>
       </section>
 
@@ -254,7 +264,7 @@ export default function DumpsterBagPickupLanding() {
   );
 }
 
-function CheckoutCard({
+function BookPickupStart({
   pricing,
   variantId,
   variantAvailable,
@@ -268,8 +278,34 @@ function CheckoutCard({
   const priceLabel =
     pricing.price !== null ? ` — ${formatUsd(pricing.price)}` : '';
 
+  if (!variantId) {
+    return (
+      <p
+        className="bb-landing__fallback bb-landing__fallback--hero"
+        role="status"
+      >
+        Online checkout isn&rsquo;t available right now.
+      </p>
+    );
+  }
+
   return (
-    <div className="bb-landing__checkout" id={CHECKOUT_ID}>
+    <FeesStepPurchase
+      mainVariant={{id: variantId, availableForSale: variantAvailable}}
+      feeVariants={feeVariants}
+      mainAttributeKey="Add-on items reviewed"
+      goTo="checkout"
+      startClassName="bb-btn bb-btn--yellow bb-btn--lg"
+      startLabel={`Book pickup${priceLabel}`}
+      submitLabel="Continue to checkout"
+      intro={PICKUP_FEES_INTRO}
+    />
+  );
+}
+
+function CheckoutCard({pricing}: {pricing: ProductPricing}) {
+  return (
+    <div className="bb-landing__checkout">
       <div className="bb-card">
         <h2 className="bb-landing__checkout-title">
           Book your Colorado Springs pickup
@@ -280,23 +316,6 @@ function CheckoutCard({
           </p>
         ) : null}
         <p className="bb-landing__window">{SITE.pickupPromise}</p>
-
-        {variantId ? (
-          <FeesStepPurchase
-            mainVariant={{id: variantId, availableForSale: variantAvailable}}
-            feeVariants={feeVariants}
-            mainAttributeKey="Add-on items reviewed"
-            goTo="checkout"
-            startClassName="bb-btn bb-btn--yellow bb-btn--lg"
-            startLabel={`Book pickup${priceLabel}`}
-            submitLabel="Continue to checkout"
-            intro={PICKUP_FEES_INTRO}
-          />
-        ) : (
-          <p className="bb-landing__fallback" role="status">
-            Online checkout isn&rsquo;t available right now.
-          </p>
-        )}
 
         <div className="bb-landing__contacts">
           <ContactSheet
@@ -366,6 +385,6 @@ function scrollToCheckout(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
   section.scrollIntoView({behavior: 'smooth', block: 'start'});
   section
-    .querySelector<HTMLButtonElement>('button')
+    .querySelector<HTMLButtonElement>('.bb-buy button')
     ?.focus({preventScroll: true});
 }

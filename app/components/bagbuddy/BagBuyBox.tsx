@@ -111,7 +111,7 @@ export function BagBuyBox({
           <button
             type="button"
             aria-label="Remove one bag"
-            disabled={quantity <= 1}
+            disabled={!available || quantity <= 1}
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
           >
             −
@@ -120,7 +120,7 @@ export function BagBuyBox({
           <button
             type="button"
             aria-label="Add one bag"
-            disabled={quantity >= MAX_BAGS}
+            disabled={!available || quantity >= MAX_BAGS}
             onClick={() => setQuantity((q) => Math.min(MAX_BAGS, q + 1))}
           >
             +
@@ -145,6 +145,20 @@ export function BagBuyBox({
           Add to cart
         </button>
       </div>
+      {!available ? (
+        <div className="bb-notice bb-buybox__notice" role="status">
+          <p>
+            <strong>Out of stock right now.</strong> Already have a filled
+            dumpster bag? Book your crane-truck pickup today.
+          </p>
+          <Link
+            className="bb-btn bb-btn--yellow bb-btn--lg"
+            to={BOOK_PICKUP_PATH}
+          >
+            Schedule Bag Pickup
+          </Link>
+        </div>
+      ) : null}
 
       {/* Compact sheet: the yellow button comes first so it's visible right
           away (and above the iOS keyboard); the zip check is optional. */}
