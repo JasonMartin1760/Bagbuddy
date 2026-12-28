@@ -217,8 +217,8 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
   display: block;
   grid-area: logo;
   justify-self: start;
-  /* Height matches the header call button (min-height 40px). */
-  height: 40px;
+  /* About 10% taller than the header call button (40px), per Jason. */
+  height: 44px;
   width: auto;
 }
 
@@ -241,6 +241,14 @@ body > main > :not(.bb-home):not(.bb-page):not(.bb-pdp) {
     gap: 0.3rem;
     padding-left: 0.4rem;
     padding-right: 0.4rem;
+  }
+}
+
+/* Very narrow phones: drop the logo back to the call button height so
+   nothing overlaps. */
+@media (max-width: 374px) {
+  .bb-header__logo {
+    height: 40px;
   }
 }
 
