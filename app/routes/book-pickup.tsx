@@ -135,7 +135,7 @@ export default function BookPickup() {
           <div className="bb-card">
             <p className="bb-fees-step__eyebrow">Step 1 of 3</p>
             <ZipChecker
-              heading="Where’s your bag?"
+              heading="Do we serve your area?"
               subheading={SITE.pickupPromise}
               headingLevel="h1"
               initialZip={initialZip}

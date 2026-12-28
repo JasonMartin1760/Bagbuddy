@@ -2868,3 +2868,60 @@ body {
 .bb-nav--mobile {
   font-size: 1.1875rem;
 }
+
+/* ---------- Optional notes for the driver (pickup booking steps) ---------- */
+.bb-driver-notes {
+  margin: 0.9rem 0 0;
+}
+.bb-driver-notes label {
+  color: var(--bb-ink);
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+.bb-driver-notes textarea {
+  border: 2px solid #d9d2ee;
+  border-radius: 12px;
+  box-sizing: border-box;
+  color: var(--bb-ink);
+  display: block;
+  font-family: var(--bb-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  margin: 0;
+  min-height: 64px;
+  padding: 0.6rem 0.8rem;
+  resize: vertical;
+  width: 100%;
+}
+.bb-driver-notes textarea::placeholder {
+  color: var(--bb-muted);
+  opacity: 1;
+}
+.bb-driver-notes textarea:focus {
+  border-color: var(--bb-purple);
+  outline: none;
+}
+.bb-pickup-steps .bb-driver-notes label,
+.bb-pickup-steps .bb-driver-notes textarea,
+.bb-fees-step .bb-driver-notes label,
+.bb-fees-step .bb-driver-notes textarea {
+  font-size: 1.125rem;
+}
+
+/* Note telling customers the checkout "Address" is where the bag is. */
+.bb-checkout-address-note {
+  color: var(--bb-purple-darker);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0.9rem 0 0;
+}
+.bb-pickup-steps .bb-checkout-address-note,
+.bb-fees-step .bb-checkout-address-note {
+  font-size: 1.125rem;
+}
+.bb-checkout-address-note--cart {
+  margin: 0.25rem 0 0.35rem;
+}

@@ -294,6 +294,7 @@ function BookPickupStart({
       mainVariant={{id: variantId, availableForSale: variantAvailable}}
       feeVariants={feeVariants}
       mainAttributeKey="Add-on items reviewed"
+      showDriverNotes
       goTo="checkout"
       startClassName="bb-btn bb-btn--yellow bb-btn--lg"
       startLabel={`Book pickup${priceLabel}`}

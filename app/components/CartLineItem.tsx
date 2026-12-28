@@ -5,6 +5,10 @@ import {useVariantUrl} from '~/lib/variants';
 import {Link} from 'react-router';
 import {ProductPrice} from './ProductPrice';
 import {useAside} from './Aside';
+import {
+  CHECKOUT_ADDRESS_NOTE,
+  isPickupHandle,
+} from '~/components/bagbuddy/DriverNotes';
 import type {
   CartApiQueryFragment,
   CartLineFragment,
@@ -63,6 +67,11 @@ export function CartLineItem({
             </p>
           </Link>
           <ProductPrice price={line?.cost?.totalAmount} />
+          {isPickupHandle(product.handle) ? (
+            <p className="bb-checkout-address-note bb-checkout-address-note--cart">
+              {CHECKOUT_ADDRESS_NOTE}
+            </p>
+          ) : null}
           <ul>
             {selectedOptions.map((option) => (
               <li key={option.name}>
