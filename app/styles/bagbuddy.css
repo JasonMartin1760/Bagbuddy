@@ -2869,47 +2869,6 @@ body {
   font-size: 1.1875rem;
 }
 
-/* ---------- Optional notes for the driver (pickup booking steps) ---------- */
-.bb-driver-notes {
-  margin: 0.9rem 0 0;
-}
-.bb-driver-notes label {
-  color: var(--bb-ink);
-  display: block;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  margin: 0 0 0.35rem;
-}
-.bb-driver-notes textarea {
-  border: 2px solid #d9d2ee;
-  border-radius: 12px;
-  box-sizing: border-box;
-  color: var(--bb-ink);
-  display: block;
-  font-family: var(--bb-font-body);
-  font-size: 1.0625rem;
-  line-height: 1.4;
-  margin: 0;
-  min-height: 64px;
-  padding: 0.6rem 0.8rem;
-  resize: vertical;
-  width: 100%;
-}
-.bb-driver-notes textarea::placeholder {
-  color: var(--bb-muted);
-  opacity: 1;
-}
-.bb-driver-notes textarea:focus {
-  border-color: var(--bb-purple);
-  outline: none;
-}
-.bb-pickup-steps .bb-driver-notes label,
-.bb-pickup-steps .bb-driver-notes textarea,
-.bb-fees-step .bb-driver-notes label,
-.bb-fees-step .bb-driver-notes textarea {
-  font-size: 1.125rem;
-}
-
 /* Note telling customers the checkout "Address" is where the bag is. */
 .bb-checkout-address-note {
   color: var(--bb-purple-darker);
@@ -2924,4 +2883,52 @@ body {
 }
 .bb-checkout-address-note--cart {
   margin: 0.25rem 0 0.35rem;
+}
+
+/* Bag sheet: friendly note shown after a shopper tries to buy while bags are restocking. */
+.bb-buybox__restock {
+  font-weight: 700;
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+.bb-buybox__restock a {
+  white-space: nowrap;
+}
+
+/* Bag sheet on phones: let the zip input shrink so the sheet content
+   (including the restocking note) fits without sideways scrolling. */
+.bb-bag-sheet__inner > * {
+  min-width: 0;
+}
+.bb-bag-sheet .bb-zip__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Extra-charges yes/no question (pickup booking flows). */
+.bb-fees-step__extra-note {
+  font-weight: 600;
+  margin: 0;
+}
+.bb-fees-step__yesno {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.4rem;
+}
+.bb-fees-step__yesno .bb-btn {
+  font-size: 1.25rem;
+  min-height: 60px;
+  width: 100%;
+}
+
+/* "See what's not allowed" shown as a clear tappable button. */
+.bb-not-allowed-btn {
+  font-size: 1.0625rem;
+  min-height: 48px;
+  text-decoration: none;
+}
+.bb-pickup-steps__allowed {
+  text-align: center;
 }

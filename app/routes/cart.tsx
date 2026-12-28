@@ -72,7 +72,17 @@ export async function action({request, context}: Route.ActionArgs) {
 
   const redirectTo = formData.get('redirectTo') ?? null;
   const checkoutUrl = cartResult?.checkoutUrl;
-  const hasCartErrors = Array.isArray(errors) && errors.length > 0;
+  // Shopify reports an out-of-stock add as a warning (and may drop the line).
+  // Treat that as a block so buy-now doesn't send the shopper to checkout.
+  const stockBlocked =
+    Array.isArray(warnings) &&
+    warnings.some(
+      (warning) =>
+        warning.code === 'MERCHANDISE_OUT_OF_STOCK' ||
+        warning.code === 'MERCHANDISE_NOT_ENOUGH_STOCK',
+    );
+  const hasCartErrors =
+    (Array.isArray(errors) && errors.length > 0) || stockBlocked;
 
   // Buy-now: after adding lines, send the shopper to Shopify checkout
   // for the updated cart (used by the dumpster-bag pickup landing page).
@@ -94,6 +104,7 @@ export async function action({request, context}: Route.ActionArgs) {
       cart: cartResult,
       errors,
       warnings,
+      stockBlocked,
       analytics: {
         cartId,
       },

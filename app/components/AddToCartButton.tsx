@@ -3,7 +3,14 @@ import {CartForm, type OptimisticCartLineInput} from '@shopify/hydrogen';
 
 type CartFetcher = FetcherWithComponents<{
   errors?: Array<{message?: string}>;
+  warnings?: Array<{code?: string; message?: string}>;
+  stockBlocked?: boolean;
 }>;
+
+const STOCK_WORDS = /sold[ -]?out|out of stock|not enough (stock|inventory)|unavailable|no longer available/i;
+
+export const RESTOCKING_TEXT =
+  "We're restocking bags right now. Call or text (719) 419-2257 to get one.";
 
 export function AddToCartButton({
   analytics,
@@ -29,7 +36,23 @@ export function AddToCartButton({
     <CartForm route="/cart" inputs={{lines}} action={CartForm.ACTIONS.LinesAdd}>
       {(fetcher: CartFetcher) => {
         const busy = fetcher.state !== 'idle';
-        const errors = fetcher.data?.errors?.filter((error) => error.message);
+        // Never show Shopify's own "sold out" / stock wording on the site.
+        const stockBlocked =
+          !!fetcher.data?.stockBlocked ||
+          !!fetcher.data?.warnings?.some(
+            (warning) =>
+              warning.code === 'MERCHANDISE_OUT_OF_STOCK' ||
+              warning.code === 'MERCHANDISE_NOT_ENOUGH_STOCK',
+          );
+        const rawErrors =
+          fetcher.data?.errors
+            ?.map((error) => error.message)
+            .filter((message): message is string => !!message) ?? [];
+        const errors = stockBlocked
+          ? [RESTOCKING_TEXT]
+          : rawErrors.map((message) =>
+              STOCK_WORDS.test(message) ? RESTOCKING_TEXT : message,
+            );
         return (
           <>
             <input
@@ -50,7 +73,7 @@ export function AddToCartButton({
             </button>
             {errors?.length ? (
               <p className="bb-cart-error" role="alert">
-                {errors.map((error) => error.message).join(' ')}
+                {errors.join(' ')}
               </p>
             ) : null}
           </>

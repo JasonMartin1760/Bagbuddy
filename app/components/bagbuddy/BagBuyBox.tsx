@@ -4,7 +4,7 @@ import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
 import {Link} from 'react-router';
 import {formatUsd} from '~/config/pricing';
-import {BOOK_PICKUP_PATH, SITE} from '~/config/site';
+import {BOOK_PICKUP_PATH, SITE, smsHref} from '~/config/site';
 import {BAG_CHECKOUT_ADDRESS_ATTRIBUTE} from '~/components/bagbuddy/DriverNotes';
 
 // The optional zip check only shows inside the bag sheet, so its code loads
@@ -44,6 +44,7 @@ export function BagBuyBox({
   const [mode, setMode] = useState<'checkout' | 'cart'>('checkout');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [showZip, setShowZip] = useState(false);
+  const [restocking, setRestocking] = useState(false);
 
   // Mount the (hidden) zip check once the page is idle after load.
   useEffect(() => {
@@ -90,7 +91,11 @@ export function BagBuyBox({
     );
   }
 
-  const available = !!variant?.availableForSale;
+  // Bags are shown as a normal product even when Shopify inventory is 0
+  // (inventory 0 is how bag orders are held). The shopper only hears about
+  // restocking after they try to buy.
+  const hasVariant = !!variant;
+  const canAdd = !!variant?.availableForSale;
 
   const lines: OptimisticCartLineInput[] = variant
     ? [
@@ -119,7 +124,7 @@ export function BagBuyBox({
           <button
             type="button"
             aria-label="Remove one bag"
-            disabled={!available || quantity <= 1}
+            disabled={!hasVariant || quantity <= 1}
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
           >
             −
@@ -128,7 +133,7 @@ export function BagBuyBox({
           <button
             type="button"
             aria-label="Add one bag"
-            disabled={!available || quantity >= MAX_BAGS}
+            disabled={!hasVariant || quantity >= MAX_BAGS}
             onClick={() => setQuantity((q) => Math.min(MAX_BAGS, q + 1))}
           >
             +
@@ -139,35 +144,20 @@ export function BagBuyBox({
         <button
           type="button"
           className="bb-btn bb-btn--yellow bb-btn--lg bb-buybox__buy"
-          disabled={!available}
+          disabled={!hasVariant}
           onClick={() => openStep('checkout')}
         >
-          {available ? `Buy now${total}` : 'Sold out'}
+          {`Buy now${total}`}
         </button>
         <button
           type="button"
           className="bb-btn bb-btn--outline bb-btn--lg bb-buybox__add"
-          disabled={!available}
+          disabled={!hasVariant}
           onClick={() => openStep('cart')}
         >
           Add to cart
         </button>
       </div>
-      {!available ? (
-        <div className="bb-notice bb-buybox__notice" role="status">
-          <p>
-            <strong>Out of stock right now.</strong> Already have a filled
-            dumpster bag? Book your crane-truck pickup today.
-          </p>
-          <Link
-            className="bb-btn bb-btn--yellow bb-btn--lg"
-            to={BOOK_PICKUP_PATH}
-          >
-            Schedule Bag Pickup
-          </Link>
-        </div>
-      ) : null}
-
       {/* Compact sheet: the yellow button comes first so it's visible right
           away (and above the iOS keyboard); the zip check is optional. */}
       <dialog
@@ -184,23 +174,36 @@ export function BagBuyBox({
           >
             ×
           </button>
-          <AddToCartButton
-            className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
-            disabled={!available}
-            lines={lines}
-            redirectToCheckout={mode === 'checkout'}
-            pendingLabel={
-              mode === 'checkout' ? 'Going to checkout…' : 'Adding…'
-            }
-            onClick={() => {
-              if (mode === 'cart') {
-                dialogRef.current?.close();
-                open('cart');
+          {canAdd ? (
+            <AddToCartButton
+              className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
+              disabled={!hasVariant}
+              lines={lines}
+              redirectToCheckout={mode === 'checkout'}
+              pendingLabel={
+                mode === 'checkout' ? 'Going to checkout…' : 'Adding…'
               }
-            }}
-          >
-            {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
-          </AddToCartButton>
+              onClick={() => {
+                if (mode === 'cart') {
+                  dialogRef.current?.close();
+                  open('cart');
+                }
+              }}
+            >
+              {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
+            </AddToCartButton>
+          ) : (
+            // Shopify inventory is 0, so don't send the add; explain instead.
+            <button
+              type="button"
+              className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
+              disabled={!hasVariant}
+              onClick={() => setRestocking(true)}
+            >
+              {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
+            </button>
+          )}
+          {restocking && !canAdd ? <RestockingMessage /> : null}
           {showZip ? (
             <Suspense fallback={null}>
               <ZipChecker
@@ -231,5 +234,16 @@ export function BagBuyBox({
         </div>
       </dialog>
     </div>
+  );
+}
+
+/** Shown after a shopper tries to buy a bag that Shopify can't add (inventory 0). */
+export function RestockingMessage() {
+  const phone = SITE.phone ?? '(719) 419-2257';
+  return (
+    <p className="bb-buybox__restock" role="status">
+      We&rsquo;re restocking bags right now. Call or text{' '}
+      <a href={smsHref(phone)}>{phone}</a> to get one.
+    </p>
   );
 }

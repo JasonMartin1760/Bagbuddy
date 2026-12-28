@@ -16,7 +16,6 @@ import {
   SITE,
   bagPickupStartingAt,
   pageTitle,
-  phoneHref,
 } from '~/config/site';
 import {TESTIMONIALS} from '~/config/testimonials';
 import {
@@ -107,23 +106,6 @@ export default function Homepage() {
                 <span className="bb-hero__soon">Coming soon</span>
               ) : null}
             </Link>
-            {SITE.phone ? (
-              <a
-                className="bb-btn bb-btn--outline-light bb-btn--lg"
-                href={phoneHref(SITE.phone)}
-              >
-                Call {SITE.phone}
-              </a>
-            ) : (
-              <Link
-                className="bb-btn bb-btn--outline-light bb-btn--lg"
-                to={BUY_BAG_PATH}
-              >
-                {SITE.bagsComingSoon
-                  ? 'Dumpster Bags (Coming Soon)'
-                  : 'Buy a Dumpster Bag'}
-              </Link>
-            )}
           </div>
           {SITE.bagsComingSoon ? (
             <p className="bb-hero__bag-note">
@@ -136,7 +118,7 @@ export default function Homepage() {
               highlightedArea={matchedArea}
               footer={
                 <ZipChecker
-                  heading="Please confirm we serve your area"
+                  heading="Check if we serve your zip code"
                   headingLevel="h2"
                   variant="banner"
                   onAreaChange={setMatch}
