@@ -2,9 +2,10 @@ import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import type {OptimisticCartLineInput} from '@shopify/hydrogen';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
-import {Link} from 'react-router';
+import {Link, useRouteLoaderData} from 'react-router';
+import type {RootLoader} from '~/root';
 import {formatUsd} from '~/config/pricing';
-import {BOOK_PICKUP_PATH, SITE, smsHref} from '~/config/site';
+import {BOOK_PICKUP_PATH, SITE} from '~/config/site';
 import {BAG_CHECKOUT_ADDRESS_ATTRIBUTE} from '~/components/bagbuddy/DriverNotes';
 
 // The optional zip check only shows inside the bag sheet, so its code loads
@@ -40,11 +41,11 @@ export function BagBuyBox({
   unitPrice: number | null;
 }) {
   const {open} = useAside();
+  const rootData = useRouteLoaderData<RootLoader>('root');
   const [quantity, setQuantity] = useState(1);
   const [mode, setMode] = useState<'checkout' | 'cart'>('checkout');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [showZip, setShowZip] = useState(false);
-  const [restocking, setRestocking] = useState(false);
 
   // Mount the (hidden) zip check once the page is idle after load.
   useEffect(() => {
@@ -92,10 +93,17 @@ export function BagBuyBox({
   }
 
   // Bags are shown as a normal product even when Shopify inventory is 0
-  // (inventory 0 is how bag orders are held). The shopper only hears about
-  // restocking after they try to buy.
+  // (inventory 0 is how bag orders are held). If the bag can't be added, the
+  // shopper still goes on to Shopify checkout through a cart permalink, and
+  // Shopify's own checkout shows that the bag isn't available.
   const hasVariant = !!variant;
   const canAdd = !!variant?.availableForSale;
+  const checkoutDomain = (
+    rootData?.checkoutDomain || 'ubfvrt-e0.myshopify.com'
+  ).replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  const shopifyCartPermalink = variant
+    ? `https://${checkoutDomain}/cart/${variant.id.split('/').pop()}:${quantity}`
+    : null;
 
   const lines: OptimisticCartLineInput[] = variant
     ? [
@@ -193,17 +201,16 @@ export function BagBuyBox({
               {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
             </AddToCartButton>
           ) : (
-            // Shopify inventory is 0, so don't send the add; explain instead.
-            <button
-              type="button"
+            // Shopify inventory is 0, so the Storefront cart can't add it.
+            // Send the shopper to Shopify checkout with the bag instead.
+            <a
               className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
-              disabled={!hasVariant}
-              onClick={() => setRestocking(true)}
+              href={shopifyCartPermalink ?? undefined}
+              aria-disabled={!hasVariant}
             >
               {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
-            </button>
+            </a>
           )}
-          {restocking && !canAdd ? <RestockingMessage /> : null}
           {showZip ? (
             <Suspense fallback={null}>
               <ZipChecker
@@ -234,16 +241,5 @@ export function BagBuyBox({
         </div>
       </dialog>
     </div>
-  );
-}
-
-/** Shown after a shopper tries to buy a bag that Shopify can't add (inventory 0). */
-export function RestockingMessage() {
-  const phone = SITE.phone ?? '(719) 419-2257';
-  return (
-    <p className="bb-buybox__restock" role="status">
-      We&rsquo;re restocking bags right now. Call or text{' '}
-      <a href={smsHref(phone)}>{phone}</a> to get one.
-    </p>
   );
 }

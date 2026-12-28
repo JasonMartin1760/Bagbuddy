@@ -7,10 +7,8 @@ type CartFetcher = FetcherWithComponents<{
   stockBlocked?: boolean;
 }>;
 
-const STOCK_WORDS = /sold[ -]?out|out of stock|not enough (stock|inventory)|unavailable|no longer available/i;
-
-export const RESTOCKING_TEXT =
-  "We're restocking bags right now. Call or text (719) 419-2257 to get one.";
+const STOCK_WORDS =
+  /sold[ -]?out|out of stock|not enough (stock|inventory)|unavailable|no longer available/i;
 
 export function AddToCartButton({
   analytics,
@@ -36,23 +34,13 @@ export function AddToCartButton({
     <CartForm route="/cart" inputs={{lines}} action={CartForm.ACTIONS.LinesAdd}>
       {(fetcher: CartFetcher) => {
         const busy = fetcher.state !== 'idle';
-        // Never show Shopify's own "sold out" / stock wording on the site.
-        const stockBlocked =
-          !!fetcher.data?.stockBlocked ||
-          !!fetcher.data?.warnings?.some(
-            (warning) =>
-              warning.code === 'MERCHANDISE_OUT_OF_STOCK' ||
-              warning.code === 'MERCHANDISE_NOT_ENOUGH_STOCK',
-          );
-        const rawErrors =
+        // Never show sold-out / stock wording on our site. Stock problems are
+        // left for Shopify's own checkout to explain.
+        const errors =
           fetcher.data?.errors
             ?.map((error) => error.message)
-            .filter((message): message is string => !!message) ?? [];
-        const errors = stockBlocked
-          ? [RESTOCKING_TEXT]
-          : rawErrors.map((message) =>
-              STOCK_WORDS.test(message) ? RESTOCKING_TEXT : message,
-            );
+            .filter((message): message is string => !!message)
+            .filter((message) => !STOCK_WORDS.test(message)) ?? [];
         return (
           <>
             <input
