@@ -2674,3 +2674,197 @@ aside header h3 {
   font-weight: 700;
   margin: 0 0 1rem;
 }
+
+/* ---------- Larger text for readability (Dec 2026) ----------
+   Body copy at least 17px on phones, helper/fine print at least 15px
+   (legal footnotes 14px), buttons and inputs at least 16px. */
+
+/* Base copy */
+body {
+  font-size: 1.0625rem;
+}
+.bb-section__intro,
+.bb-lead,
+.bb-pdp__summary {
+  font-size: 1.125rem;
+}
+.bb-muted,
+.bb-zip__help,
+.bb-landing__exception,
+.bb-landing__fallback,
+.bb-landing__error {
+  font-size: 1rem;
+}
+.bb-zip__where,
+.bb-zip__line,
+.bb-buy__note {
+  font-size: 1rem;
+}
+
+/* Buttons: at least 16px, semibold or bolder */
+.bb-btn {
+  font-size: 1.0625rem;
+}
+.bb-btn--lg {
+  font-size: 1.125rem;
+}
+.bb-header__call.bb-btn--call {
+  font-size: 1rem;
+}
+.bb-btn.bb-specific-day__btn,
+.bb-btn.bb-specific-day__btn--small {
+  font-size: 1.0625rem;
+}
+
+/* Booking flow (/book-pickup): the biggest readability lift */
+.bb-pickup {
+  font-size: 1.125rem;
+}
+.bb-pickup .bb-fees-step__eyebrow,
+.bb-pickup-steps .bb-fees-step__eyebrow {
+  font-size: 1rem;
+}
+.bb-pickup .bb-zip__subheading {
+  font-size: 1.125rem;
+}
+.bb-pickup .bb-zip__msg,
+.bb-pickup .bb-zip__served-line {
+  font-size: 1.125rem;
+}
+.bb-pickup .bb-btn--lg,
+.bb-pickup-steps .bb-btn--lg {
+  font-size: 1.1875rem;
+}
+.bb-pickup .bb-btn.bb-day-btn {
+  font-size: 1.0625rem;
+}
+.bb-pickup__questions,
+.bb-pickup__questions a,
+.bb-pickup__before,
+.bb-pickup__before summary,
+.bb-pickup__before li {
+  font-size: 1.0625rem;
+}
+.bb-pickup-steps .bb-fees-step__inner > p {
+  font-size: 1.125rem;
+}
+.bb-pickup-steps .bb-fees-step__label,
+.bb-fees-step .bb-fees-step__label {
+  font-size: 1.125rem;
+}
+.bb-pickup-steps .bb-fees-step__price,
+.bb-fees-step .bb-fees-step__price {
+  font-size: 1.0625rem;
+}
+.bb-pickup-steps .bb-fees-step__ack,
+.bb-fees-step .bb-fees-step__ack {
+  font-size: 1.125rem;
+}
+.bb-pickup-steps__allowed,
+.bb-pickup-steps__allowed a {
+  font-size: 1.0625rem;
+}
+.bb-pickup-steps__total {
+  font-size: 1.125rem;
+}
+.bb-pickup-steps__back {
+  font-size: 1.0625rem;
+}
+.bb-fees-step__hint {
+  font-size: 1rem;
+}
+.bb-fees-step__inner > p {
+  font-size: 1.0625rem;
+}
+
+/* Contact sheet */
+.bb-contact-sheet__detail {
+  font-size: 1.0625rem;
+}
+.bb-contact-sheet__close {
+  font-size: 1.0625rem;
+}
+
+/* Bag purchase sheet */
+.bb-bag-sheet {
+  font-size: 1.0625rem;
+}
+.bb-bag-sheet .bb-zip__label {
+  font-size: 1.0625rem;
+}
+.bb-bag-sheet .bb-zip__input {
+  font-size: 1.125rem;
+}
+.bb-bag-sheet .bb-zip__submit {
+  font-size: 1.0625rem;
+}
+.bb-bag-sheet__note,
+.bb-bag-sheet__allowed {
+  font-size: 1rem;
+}
+
+/* Cart drawer and cart page */
+.cart-line,
+.cart-line strong,
+.cart-subtotal,
+.bb-cart-checkout {
+  font-size: 1.0625rem;
+}
+.cart-line small,
+.cart-line-quantity .cart-line-remove {
+  font-size: 1rem;
+}
+.cart-line-quantity button {
+  font-size: 1.125rem;
+}
+
+/* Product pages and fee lists */
+.bb-pdp__spec,
+.bb-pdp__price small,
+.bb-pdp__cross {
+  font-size: 1.0625rem;
+}
+.bb-fees small,
+.bb-step__price small,
+.bb-product-card__price small,
+.bb-book__area-price small {
+  font-size: 0.9375rem;
+}
+.bb-fees__when {
+  font-size: 0.9375rem;
+}
+
+/* Homepage hero price line, map caption */
+.bb-hero__price {
+  font-size: clamp(1.0625rem, 3.4vw, 1.2rem);
+}
+.bb-map__caption {
+  font-size: 1rem;
+}
+.bb-map__legend-btn {
+  font-size: 0.9375rem;
+}
+
+/* Contact page labels */
+.bb-contact-page__label {
+  font-size: 0.9375rem;
+}
+
+/* Footer and legal footnotes */
+.bb-footer__list a,
+.bb-footer__list li,
+.bb-footer__brand p {
+  font-size: 1.0625rem;
+}
+.bb-footer__legal,
+.bb-landing__disclaimer {
+  font-size: 0.875rem;
+}
+.bb-footer__legal {
+  opacity: 0.9;
+}
+
+/* Menu */
+.bb-nav--mobile {
+  font-size: 1.1875rem;
+}
