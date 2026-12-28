@@ -5,8 +5,6 @@ import {useAside} from '~/components/Aside';
 import {ADDITIONAL_FEES, formatUsd} from '~/config/pricing';
 import type {FeeVariant} from '~/lib/feeVariants';
 import {
-  DriverNotesField,
-  driverNotesAttributes,
   CHECKOUT_ADDRESS_ATTRIBUTE,
   CHECKOUT_ADDRESS_NOTE,
 } from '~/components/bagbuddy/DriverNotes';
@@ -30,9 +28,7 @@ const NOT_ALLOWED_HREF = `/#${NOT_ALLOWED_ID}`;
  * dumpster bag has no hazardous materials before anything goes into the
  * cart. The chosen fees are added to the cart as real line items with the
  * pickup, and the pickup line records "Add-on items reviewed: Yes" (they went
- * through this step) and "No hazardous materials confirmed: Yes". Pickup
- * bookings also get an optional "Notes for the driver" box, saved on the
- * pickup line as "Notes for the driver" when filled in.
+ * through this step) and "No hazardous materials confirmed: Yes".
  *
  * - `goTo="cart"`: adds the lines and opens the cart drawer.
  * - `goTo="checkout"`: adds the lines and sends the shopper straight to
@@ -67,7 +63,7 @@ export function FeesStepPurchase({
   /** Small label above the heading, e.g. "Step 2 of 3" in the pickup flow. */
   stepLabel?: string;
   note?: string;
-  /** Pickup bookings: optional notes for the driver, saved on the line. */
+  /** Pickup bookings: add the "Address at checkout" line attribute and note. */
   showDriverNotes?: boolean;
   /** Optional content shown directly below the start button. Off by default. */
   afterStart?: ReactNode;
@@ -77,14 +73,12 @@ export function FeesStepPurchase({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const hazardId = useId();
-  const notesId = useId();
   const {open} = useAside();
   const [noHazards, setNoHazards] = useState(false);
   const ready = noHazards;
   const [quantities, setQuantities] = useState<Record<string, number>>({});
-  const [driverNotes, setDriverNotes] = useState('');
 
-  const available = !!mainVariant?.availableForSale;
+  const available = !!mainVariant;
 
   function openStep() {
     setNoHazards(false);
@@ -109,12 +103,7 @@ export function FeesStepPurchase({
           attributes: [
             {key: mainAttributeKey, value: 'Yes'},
             {key: 'No hazardous materials confirmed', value: 'Yes'},
-            ...(showDriverNotes
-              ? [
-                  CHECKOUT_ADDRESS_ATTRIBUTE,
-                  ...driverNotesAttributes(driverNotes),
-                ]
-              : []),
+            ...(showDriverNotes ? [CHECKOUT_ADDRESS_ATTRIBUTE] : []),
           ],
         },
         ...feeVariants
@@ -134,7 +123,7 @@ export function FeesStepPurchase({
         disabled={!available}
         onClick={openStep}
       >
-        {available ? startLabel : 'Not available right now'}
+        {startLabel}
       </button>
       {afterStart ?? null}
       {note ? <p className="bb-buy__note">{note}</p> : null}
@@ -221,13 +210,6 @@ export function FeesStepPurchase({
               ).
             </span>
           </label>
-          {showDriverNotes ? (
-            <DriverNotesField
-              id={notesId}
-              value={driverNotes}
-              onChange={setDriverNotes}
-            />
-          ) : null}
           {showDriverNotes ? (
             <p className="bb-checkout-address-note">{CHECKOUT_ADDRESS_NOTE}</p>
           ) : null}

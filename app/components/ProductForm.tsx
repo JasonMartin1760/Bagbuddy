@@ -103,7 +103,7 @@ export function ProductForm({
       })}
       <AddToCartButton
         className="bb-btn bb-btn--yellow bb-btn--lg"
-        disabled={!selectedVariant || !selectedVariant.availableForSale}
+        disabled={!selectedVariant}
         onClick={() => {
           open('cart');
         }}
@@ -119,7 +119,7 @@ export function ProductForm({
             : []
         }
       >
-        {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
+        Add to cart
       </AddToCartButton>
     </div>
   );
