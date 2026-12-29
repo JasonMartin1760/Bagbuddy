@@ -3,6 +3,7 @@ import type {OptimisticCartLineInput} from '@shopify/hydrogen';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
 import {Link} from 'react-router';
+import {DialogBack} from '~/components/bagbuddy/DialogBack';
 import {formatUsd} from '~/config/pricing';
 import {BOOK_PICKUP_PATH, SITE} from '~/config/site';
 import {BAG_CHECKOUT_ADDRESS_ATTRIBUTE} from '~/components/bagbuddy/DriverNotes';
@@ -16,15 +17,15 @@ const ZipChecker = lazy(() =>
 );
 
 const MAX_BAGS = 10;
-const ALLOWED_ID = 'allowed';
-const ALLOWED_HREF = `/#${ALLOWED_ID}`;
+const NOT_ALLOWED_ID = 'not-allowed';
+const NOT_ALLOWED_HREF = `/#${NOT_ALLOWED_ID}`;
 
 /**
  * Bag page buy box: quantity, "Buy now" and "Add to cart". Either button
- * opens a small sheet: the big yellow button that goes straight on (Shopify
- * checkout for Buy now, the cart for Add to cart), an optional one-line zip
+ * opens a small pop-up with an optional zip
  * check (same logic as the pickup flow) and a short red note about extra
- * disposal charges. Nothing is required.
+ * disposal charges. The big yellow button at the bottom goes straight on
+ * (Shopify checkout for Buy now, the cart for Add to cart). Nothing is required.
  */
 export function BagBuyBox({
   variant,
@@ -61,6 +62,8 @@ export function BagBuyBox({
     setMode(next);
     setShowZip(true);
     dialogRef.current?.showModal();
+    // Focus the pop-up itself so opening it doesn't bring up the keyboard.
+    dialogRef.current?.focus({preventScroll: true});
   }
   if (SITE.bagsComingSoon) {
     return (
@@ -164,22 +167,48 @@ export function BagBuyBox({
           Add to cart
         </button>
       </div>
-      {/* Compact sheet: the yellow button comes first so it's visible right
-          away (and above the iOS keyboard); the zip check is optional. */}
+      {/* The zip check is optional; the main button follows all content. */}
       <dialog
         ref={dialogRef}
         className="bb-bag-sheet"
         aria-label={mode === 'checkout' ? 'Checkout' : 'Add to cart'}
+        tabIndex={-1}
       >
         <div className="bb-bag-sheet__inner">
-          <button
-            type="button"
-            className="bb-bag-sheet__x"
-            aria-label="Close"
-            onClick={() => dialogRef.current?.close()}
-          >
-            ×
-          </button>
+          <div className="bb-bag-sheet__card bb-bag-sheet__card--zip">
+            {showZip ? (
+              <Suspense fallback={null}>
+                <ZipChecker
+                  heading="Would you like to confirm we serve your area?"
+                  variant="inline"
+                />
+              </Suspense>
+            ) : null}
+          </div>
+          <div className="bb-bag-sheet__card bb-bag-sheet__card--charges">
+            <p className="bb-bag-sheet__note">
+              Some items have extra disposal charges, such as mattresses and
+              large electronics.
+            </p>
+            <a
+              className="bb-btn bb-btn--outline bb-not-allowed-btn bb-bag-sheet__allowed"
+              href={NOT_ALLOWED_HREF}
+              onClick={(event) => {
+                // Same page: close the sheet and scroll to the Not Allowed
+                // list, as in the booking flow. Otherwise follow the link home.
+                const target = document.getElementById(NOT_ALLOWED_ID);
+                if (!target) return;
+                event.preventDefault();
+                dialogRef.current?.close();
+                const details = target.closest('details');
+                if (details) details.open = true;
+                target.scrollIntoView({behavior: 'smooth', block: 'start'});
+              }}
+            >
+              See what&rsquo;s not allowed
+            </a>
+          </div>
+
           {canAdd ? (
             <AddToCartButton
               className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
@@ -196,7 +225,7 @@ export function BagBuyBox({
                 }
               }}
             >
-              {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
+              {mode === 'checkout' ? 'Continue to checkout' : 'Add to cart'}
             </AddToCartButton>
           ) : (
             // Shopify inventory is 0, so the Storefront cart can't add it.
@@ -207,36 +236,10 @@ export function BagBuyBox({
               href={shopifyCartPermalink ?? undefined}
               aria-disabled={!hasVariant}
             >
-              {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
+              {mode === 'checkout' ? 'Continue to checkout' : 'Add to cart'}
             </a>
           )}
-          {showZip ? (
-            <Suspense fallback={null}>
-              <ZipChecker
-                heading="Want to make sure we serve your area before buying a bag?"
-                variant="inline"
-              />
-            </Suspense>
-          ) : null}
-          <p className="bb-bag-sheet__note">
-            Some items have extra disposal charges, such as mattresses and large
-            electronics.
-          </p>
-          <a
-            className="bb-bag-sheet__allowed"
-            href={ALLOWED_HREF}
-            onClick={(event) => {
-              // The bag page has the allowed / not-allowed lists below; close
-              // the sheet and scroll there. Otherwise follow the link home.
-              const target = document.getElementById(ALLOWED_ID);
-              if (!target) return;
-              event.preventDefault();
-              dialogRef.current?.close();
-              target.scrollIntoView({behavior: 'smooth', block: 'start'});
-            }}
-          >
-            See what&rsquo;s allowed
-          </a>
+          <DialogBack onClick={() => dialogRef.current?.close()} />
         </div>
       </dialog>
     </div>
