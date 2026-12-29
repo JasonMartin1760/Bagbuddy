@@ -34,11 +34,14 @@ const SHORT_FEE_LABEL: Record<string, string> = {
  */
 export function PickupSteps({
   mainVariant,
+  zip,
   feeVariants,
   pickupPrice,
   afterStart,
 }: {
   mainVariant: MainVariant;
+  /** Zip checked by the booking page; verified again by the cart action. */
+  zip?: string;
   feeVariants: readonly FeeVariant[];
   /** Area pickup price shown in the total line. */
   pickupPrice: number | null;
@@ -88,6 +91,7 @@ export function PickupSteps({
         ? {selectedVariant: mainVariant.selectedVariant}
         : {}),
       attributes: [
+        ...(zip ? [{key: '_Pickup zip code', value: zip}] : []),
         {key: 'Add-on items reviewed', value: 'Yes'},
         {key: 'No hazardous materials confirmed', value: 'Yes'},
         CHECKOUT_ADDRESS_ATTRIBUTE,
@@ -259,7 +263,7 @@ export function PickupSteps({
             <div className="bb-fees-step__actions">
               <AddToCartButton
                 className="bb-btn bb-btn--yellow bb-btn--lg"
-                disabled={!noHazards}
+                disabled={!noHazards || !zip}
                 lines={lines}
                 redirectToCheckout
                 pendingLabel="Sending you to checkout…"
