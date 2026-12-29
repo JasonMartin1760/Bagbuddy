@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Link} from 'react-router';
 import type {Route} from './+types/_index';
 import {ServiceMap} from '~/components/bagbuddy/ServiceMap';
@@ -10,6 +10,12 @@ import {
   BulletList,
   FeeList,
 } from '~/components/bagbuddy/InfoBlocks';
+import {
+  LiteAccordion,
+  LiteIcon,
+  type LiteIconName,
+} from '~/components/bagbuddy/Compact';
+import landingStyles from '~/styles/landing.css?url';
 import {
   BOOK_PICKUP_PATH,
   BUY_BAG_PATH,
@@ -34,6 +40,10 @@ import {
   WHY_DUMPSTER_BAG,
 } from '~/data/content';
 
+export const links: Route.LinksFunction = () => [
+  {rel: 'stylesheet', href: landingStyles},
+];
+
 export const meta: Route.MetaFunction = () => {
   return [
     {title: pageTitle('Dumpster Bag Pickup in Colorado Springs')},
@@ -54,6 +64,41 @@ export default function Homepage() {
   const bag = PRODUCT_PRICING['dumpster-bag'];
 
   const hero = SITE.heroImage;
+
+  // Section links (menu, footer, product pages) point at /#allowed,
+  // /#placement, /#not-allowed and /#why-dumpster-bag. Those sections are
+  // now tap-to-open cards, so open the card before scrolling to it.
+  useEffect(() => {
+    function openHash() {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target?.closest('.bb-home')) return;
+      const details =
+        target instanceof HTMLDetailsElement
+          ? target
+          : target.closest('details');
+      if (!details) return;
+      details.open = true;
+      target.scrollIntoView({block: 'start'});
+    }
+    openHash();
+    window.addEventListener('hashchange', openHash);
+    // Same-page links (for example in the menu) don't always fire hashchange.
+    function onClick(event: MouseEvent) {
+      const link = (event.target as Element | null)?.closest?.('a[href]');
+      const href = link?.getAttribute('href') ?? '';
+      if (!href.includes('#')) return;
+      const url = new URL(href, window.location.href);
+      if (url.pathname !== window.location.pathname || !url.hash) return;
+      window.setTimeout(openHash, 0);
+    }
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('hashchange', openHash);
+      document.removeEventListener('click', onClick);
+    };
+  }, []);
 
   return (
     <div className="bb-home">
@@ -141,37 +186,41 @@ export default function Homepage() {
       </section>
 
       <section
-        className="bb-section bb-section--purple"
+        className="bb-section bb-home__section bb-home__how"
         aria-labelledby="how-title"
       >
-        <div className="bb-container">
+        <div className="bb-container bb-narrow">
           <h2 id="how-title" className="bb-section__title">
             How It Works
           </h2>
-          <ol className="bb-steps">
+          <ol className="bb-lite__steps bb-home__steps">
             {HOW_IT_WORKS.map((step, index) => (
-              <li key={step.title} className="bb-step">
-                <span className="bb-step__num" aria-hidden="true">
-                  {index + 1}
-                </span>
-                {index === 2 ? <TruckPhoto className="bb-step__photo" /> : null}
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-                {index === 0 && bag.price !== null ? (
-                  <p className="bb-step__price">
-                    {formatUsd(bag.price)} <small>{bag.unit}</small>
-                  </p>
-                ) : null}
-                {index === 0 ? (
-                  <Link className="bb-step__link" to={BUY_BAG_PATH}>
-                    {SITE.bagsComingSoon ? 'Bags coming soon →' : 'Buy a bag →'}
-                  </Link>
-                ) : null}
-                {index === 2 ? (
-                  <Link className="bb-step__link" to={bookHref}>
-                    Schedule bag pickup →
-                  </Link>
-                ) : null}
+              <li key={step.title}>
+                <LiteIcon name={STEP_ICONS[index] ?? 'bag'} />
+                <div className="bb-home__step-body">
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                  {index === 0 && bag.price !== null ? (
+                    <p className="bb-step__price">
+                      {formatUsd(bag.price)} <small>{bag.unit}</small>
+                    </p>
+                  ) : null}
+                  {index === 0 ? (
+                    <Link className="bb-step__link" to={BUY_BAG_PATH}>
+                      {SITE.bagsComingSoon
+                        ? 'Bags coming soon →'
+                        : 'Buy a bag →'}
+                    </Link>
+                  ) : null}
+                  {index === 2 ? (
+                    <TruckPhoto className="bb-step__photo" />
+                  ) : null}
+                  {index === 2 ? (
+                    <Link className="bb-step__link" to={bookHref}>
+                      Schedule bag pickup →
+                    </Link>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ol>
@@ -196,62 +245,57 @@ export default function Homepage() {
       </section>
 
       <section
-        className="bb-section"
-        id="allowed"
-        aria-labelledby="allowed-title"
-      >
-        <div className="bb-container">
-          <h2 id="allowed-title" className="bb-section__title">
-            {ALLOWED.title}
-          </h2>
-          <p className="bb-section__intro">{ALLOWED.intro}</p>
-          <AllowedLists />
-        </div>
-      </section>
-
-      <section
-        className="bb-section bb-section--tint"
-        id="placement"
-        aria-labelledby="place-title"
-      >
-        <div className="bb-container">
-          <h2 id="place-title" className="bb-section__title">
-            {PLACEMENT.title}
-          </h2>
-          <BulletList items={PLACEMENT.points} />
-        </div>
-      </section>
-
-      <section className="bb-section" aria-labelledby="full-title">
-        <div className="bb-container bb-split">
-          <div>
-            <h2 id="full-title" className="bb-section__title">
-              {HOW_FULL.title}
-            </h2>
-            <BulletList items={HOW_FULL.points} />
-          </div>
-          <FeeList />
-        </div>
-      </section>
-
-      <section
-        className="bb-section bb-section--tint"
-        id="why-dumpster-bag"
-        aria-labelledby="why-title"
+        className="bb-section bb-section--tint bb-home__section bb-home__details"
+        aria-label="Dumpster bag details"
       >
         <div className="bb-container bb-narrow">
-          <h2 id="why-title" className="bb-section__title">
-            {WHY_DUMPSTER_BAG.title}
-          </h2>
-          <p className="bb-section__intro">{WHY_DUMPSTER_BAG.intro}</p>
-          <BulletList items={WHY_DUMPSTER_BAG.points} />
-          <p style={{marginTop: '1.25rem'}}>
-            Already have a full bag? Learn more about{' '}
-            <Link to={LANDING_PATH} style={{textDecoration: 'underline'}}>
-              dumpster bag pickup in Colorado Springs
-            </Link>
-            .
-          </p>
+          <div className="bb-lite__accordions">
+            <LiteAccordion
+              id="allowed"
+              title={ALLOWED.title}
+              icon="bag"
+              headingLevel="h2"
+            >
+              <p className="bb-section__intro">{ALLOWED.intro}</p>
+              <AllowedLists />
+            </LiteAccordion>
+
+            <LiteAccordion
+              id="placement"
+              title={PLACEMENT.title}
+              icon="pin"
+              headingLevel="h2"
+            >
+              <BulletList items={PLACEMENT.points} />
+            </LiteAccordion>
+
+            <LiteAccordion
+              id="how-full"
+              title={HOW_FULL.title}
+              icon="weight"
+              headingLevel="h2"
+            >
+              <BulletList items={HOW_FULL.points} />
+              <FeeList />
+            </LiteAccordion>
+
+            <LiteAccordion
+              id="why-dumpster-bag"
+              title={WHY_DUMPSTER_BAG.title}
+              icon="calendar"
+              headingLevel="h2"
+            >
+              <p className="bb-section__intro">{WHY_DUMPSTER_BAG.intro}</p>
+              <BulletList items={WHY_DUMPSTER_BAG.points} />
+              <p style={{marginTop: '1.25rem'}}>
+                Already have a full bag? Learn more about{' '}
+                <Link to={LANDING_PATH} style={{textDecoration: 'underline'}}>
+                  dumpster bag pickup in Colorado Springs
+                </Link>
+                .
+              </p>
+            </LiteAccordion>
+          </div>
         </div>
       </section>
 
@@ -293,6 +337,9 @@ export default function Homepage() {
     </div>
   );
 }
+
+/** Icon for each "How It Works" step, in order. */
+const STEP_ICONS: readonly LiteIconName[] = ['shop', 'bag', 'truck'];
 
 /** Google rating trust bar. Hidden until SITE.googleRating is set. */
 function TrustBar() {

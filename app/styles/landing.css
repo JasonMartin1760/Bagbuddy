@@ -332,3 +332,122 @@
     font-size: 0.98rem;
   }
 }
+
+/* Homepage: same compact icon rows and white tap-to-open cards. */
+.bb-home .bb-home__section {
+  padding: 1.65rem 0;
+}
+
+.bb-home .bb-home__section .bb-section__title {
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  margin-bottom: 1rem;
+}
+
+.bb-home .bb-lite__accordion summary h2 {
+  color: var(--bb-purple);
+  flex: 1;
+  font-family: var(--bb-font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.bb-home .bb-lite__accordion-body .bb-section__intro {
+  margin: 0 0 0.75rem;
+  min-height: 0;
+}
+
+.bb-home .bb-lite__accordion-body .bb-bullets {
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.bb-home .bb-lite__accordion-body .bb-allowed {
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.bb-home .bb-lite__accordion-body .bb-allowed__col {
+  padding: 0.85rem 0.85rem;
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.bb-home .bb-lite__accordion-body .bb-allowed__col h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.bb-home .bb-lite__accordion-body .bb-fees {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+}
+
+/* How It Works: icon rows, with each step's own price, links and photo. */
+.bb-home .bb-home__steps {
+  margin-top: 0;
+}
+
+.bb-home .bb-home__step-body {
+  min-width: 0;
+}
+
+.bb-home .bb-home__steps .bb-step__price {
+  color: var(--bb-purple);
+  font-size: 1.3rem;
+  margin: 0.35rem 0 0 !important;
+}
+
+.bb-home .bb-home__steps .bb-step__price small {
+  color: var(--bb-ink);
+}
+
+.bb-home .bb-home__steps .bb-step__link {
+  color: var(--bb-purple);
+  margin-top: 0.35rem;
+  text-decoration: underline;
+}
+
+.bb-home .bb-home__steps .bb-step__photo {
+  margin: 0.6rem 0 0;
+  max-width: 22rem;
+}
+
+@media (min-width: 48em) {
+  .bb-home .bb-home__steps h3 {
+    font-size: 1.15rem;
+  }
+
+  .bb-home .bb-home__steps p {
+    font-size: 1rem;
+  }
+
+  .bb-home .bb-home__steps li {
+    align-items: center;
+  }
+
+  .bb-home .bb-home__step-body {
+    text-align: center;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .bb-home .bb-home__steps li {
+    align-items: start;
+  }
+
+  .bb-home .bb-home__steps .bb-lite__icon {
+    align-self: start;
+    margin-top: 0.1rem;
+  }
+
+  .bb-home .bb-home__step-body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    text-align: left;
+  }
+
+  .bb-home .bb-home__steps h3 {
+    align-self: start;
+  }
+}
