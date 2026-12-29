@@ -1,11 +1,7 @@
-import {useId, type MouseEvent} from 'react';
-import {useLoaderData} from 'react-router';
+import {useEffect, type MouseEvent, type ReactNode} from 'react';
+import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/dumpster-bag-pickup';
-import {
-  AllowedLists,
-  BulletList,
-  FeeList,
-} from '~/components/bagbuddy/InfoBlocks';
+import {AllowedLists, BulletList} from '~/components/bagbuddy/InfoBlocks';
 import {ContactSheet} from '~/components/ContactSheet';
 import {SITE, phoneHref} from '~/config/site';
 import {
@@ -13,6 +9,7 @@ import {
   formatUsd,
   type ProductPricing,
 } from '~/config/pricing';
+import landingStyles from '~/styles/landing.css?url';
 import {ALLOWED, HOW_FULL, PICKUP_FEES_INTRO, PLACEMENT} from '~/data/content';
 import {FeesStepPurchase} from '~/components/bagbuddy/FeesStep';
 import {loadFeeVariants, type FeeVariant} from '~/lib/feeVariants';
@@ -61,6 +58,10 @@ export async function loader({context}: Route.LoaderArgs) {
   };
 }
 
+export const links: Route.LinksFunction = () => [
+  {rel: 'stylesheet', href: landingStyles},
+];
+
 export const meta: Route.MetaFunction = () => {
   return [
     {title: 'Dumpster Bag Pickup in Colorado Springs | Bag Buddy Dumpsters'},
@@ -82,25 +83,33 @@ export default function DumpsterBagPickupLanding() {
   const {variantId, variantAvailable, feeVariants} =
     useLoaderData<typeof loader>();
 
+  // Open the matching accordion when a visitor arrives at a section link.
+  useEffect(() => {
+    function openHash() {
+      const id = window.location.hash.slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      const details = target?.closest('details');
+      if (details && target?.closest('.bb-landing')) {
+        details.open = true;
+        target.scrollIntoView({block: 'start'});
+      }
+    }
+    openHash();
+    window.addEventListener('hashchange', openHash);
+    return () => window.removeEventListener('hashchange', openHash);
+  }, []);
+
   return (
-    <div className="bb-page bb-landing">
+    <div className="bb-page bb-landing bb-landing--lite">
       <section
         className="bb-hero bb-landing-hero"
         aria-label="Dumpster bag pickup"
       >
-        <div className="bb-container">
-          <h1>Dumpster Bag &amp; Bagster® Pickup Service</h1>
-          <p className="bb-landing__compact-price">
-            {PICKUP.price !== null ? (
-              <>
-                <strong>{formatUsd(PICKUP.price)} pickup</strong>, Colorado
-                Springs
-              </>
-            ) : null}
-            <span className="bb-landing__compact-brand">
-              Any brand, any size
-            </span>
-          </p>
+        <div className="bb-container bb-landing__hero-inner">
+          <h1 className="bb-hero__title bb-hero__title-main">
+            Bagster® Pickup &amp; Dumpster Bag Pickup Service
+          </h1>
 
           {/* The real booking start button (extras + hazmat step, then
               checkout), lifted to the top so it shows without scrolling. */}
@@ -121,141 +130,123 @@ export default function DumpsterBagPickupLanding() {
             ) : null}
           </div>
 
-          <p className="bb-landing__area-line">
-            Colorado Springs and surrounding metro area
-          </p>
-          <p className="bb-lead">
-            Already have a filled dumpster bag, like the Bagster®? Book your
-            pickup online in minutes.
-          </p>
-
-          <CheckoutCard pricing={PICKUP} />
-        </div>
-      </section>
-
-      <SpecificDayBand />
-
-      <section className="bb-section" aria-labelledby="included-title">
-        <div className="bb-container bb-narrow">
-          <h2 id="included-title" className="bb-section__title">
-            What&rsquo;s included in the pickup price
-          </h2>
-          <p className="bb-section__intro">
-            The pickup price covers crane-truck pickup of one filled dumpster
-            bag in the Colorado Springs area. Our truck lifts the bag from your
-            driveway or alley and hauls it away. Additional fees apply for large
-            electronic devices and mattresses or box springs, listed further
-            down this page.
-          </p>
+          <ul className="bb-lite__facts">
+            <li>
+              <Icon name="pin" />
+              <span>Colorado Springs and surrounding metro area</span>
+            </li>
+            <li>
+              <Icon name="clock" />
+              <span>{SITE.pickupPromise}</span>
+            </li>
+          </ul>
         </div>
       </section>
 
       <section
-        className="bb-section bb-section--purple"
+        className="bb-section bb-lite__section"
         aria-labelledby="how-pickup-title"
       >
-        <div className="bb-container">
+        <div className="bb-container bb-narrow">
           <h2 id="how-pickup-title" className="bb-section__title">
             How pickup works
           </h2>
-          <ol className="bb-steps">
-            <li className="bb-step">
-              <span className="bb-step__num" aria-hidden="true">
-                1
-              </span>
+          <ol className="bb-lite__steps">
+            <li>
+              <Icon name="tie" />
               <h3>Make sure the handles reach together</h3>
-              <p>That&rsquo;s how our crane hooks onto the bag safely.</p>
+              <p>So our crane can hook on.</p>
             </li>
-            <li className="bb-step">
-              <span className="bb-step__num" aria-hidden="true">
-                2
-              </span>
+            <li>
+              <Icon name="pin" />
               <h3>Place where we can reach it</h3>
-              <p>
-                Leave a clear, safe path for the truck.{' '}
-                <a className="bb-step__link" href={`#${PLACEMENT_ID}`}>
-                  Where can I place my bag dumpster?
-                </a>
-              </p>
+              <p>Leave a clear, safe path for the truck.</p>
             </li>
-            <li className="bb-step">
-              <span className="bb-step__num" aria-hidden="true">
-                3
-              </span>
+            <li>
+              <Icon name="truck" />
               <h3>We pick it up</h3>
-              <p>
-                Our crane truck lifts the bag from your driveway or alley and
-                hauls it away. {SITE.pickupPromise}
-              </p>
+              <p>From your driveway or alley.</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <CtaBand
-        title="Ready to book your pickup?"
-        text={`Checkout takes a minute. ${SITE.pickupPromise}`}
-      />
-
       <section
-        className="bb-section"
-        id={PLACEMENT_ID}
-        aria-labelledby="place-title"
+        className="bb-section bb-section--tint bb-lite__section"
+        aria-labelledby="details-title"
       >
-        <div className="bb-container">
-          <h2 id="place-title" className="bb-section__title">
-            {PLACEMENT.title}
+        <div className="bb-container bb-narrow">
+          <h2 id="details-title" className="bb-section__title">
+            Pickup details
           </h2>
-          <p className="bb-section__intro">
-            We pick up dumpster bags like the Bagster when they are placed and
-            filled according to the rules below.
+          <p className="bb-lite__details-intro">
+            Already have a filled dumpster bag? Book your pickup online in
+            minutes.
           </p>
-          <BulletList items={PLACEMENT.points} />
-        </div>
-      </section>
+          <div className="bb-lite__accordions">
+            <Accordion id="allowed" title={ALLOWED.title} icon="bag">
+              <p>{ALLOWED.intro}</p>
+              <AllowedLists headingLevel="h3" />
+            </Accordion>
 
-      <section
-        className="bb-section bb-section--tint"
-        id="how-full"
-        aria-labelledby="full-title"
-      >
-        <div className="bb-container bb-split">
-          <div>
-            <h2 id="full-title" className="bb-section__title">
-              {HOW_FULL.title}
-            </h2>
-            <BulletList items={HOW_FULL.points} />
+            <Accordion
+              id={PLACEMENT_ID}
+              title="Where Can I Place My Dumpster Bag?"
+              icon="pin"
+            >
+              <p>
+                We pick up dumpster bags like the Bagster when they are placed
+                and filled according to the rules below.
+              </p>
+              <BulletList items={PLACEMENT.points} />
+            </Accordion>
+
+            <Accordion
+              id="how-full"
+              title="How Full Can I Fill My Dumpster Bag?"
+              icon="weight"
+            >
+              <BulletList items={HOW_FULL.points} />
+            </Accordion>
+            <Accordion
+              id="buy-bag"
+              title="Where Can I Buy a Dumpster Bag?"
+              icon="shop"
+            >
+              <p>
+                See our{' '}
+                <Link to="/products/dumpster-bag">Bag Buddy dumpster bag</Link>{' '}
+                for size and ordering details.
+              </p>
+              <p>
+                You can also buy dumpster bags at Home Depot, Lowe&rsquo;s,
+                Amazon, and many local hardware stores.
+              </p>
+            </Accordion>
           </div>
-          <FeeList headingLevel="h2" />
         </div>
       </section>
 
-      <section
-        className="bb-section"
-        id="allowed"
-        aria-labelledby="allowed-title"
-      >
-        <div className="bb-container">
-          <h2 id="allowed-title" className="bb-section__title">
-            {ALLOWED.title}
-          </h2>
-          <p className="bb-section__intro">{ALLOWED.intro}</p>
-          <AllowedLists />
+      <section className="bb-lite__final" aria-label="Book your pickup">
+        <div className="bb-container bb-narrow">
+          <div className="bb-lite__final-actions">
+            <a
+              className="bb-btn bb-btn--yellow bb-btn--lg"
+              href={`#${CHECKOUT_ID}`}
+              onClick={scrollToCheckout}
+            >
+              Book pickup
+              {PICKUP.price !== null ? ' — ' + formatUsd(PICKUP.price) : null}
+            </a>
+            <ContactSheet
+              label="Need a specific day?"
+              buttonClassName="bb-btn bb-btn--outline-light bb-btn--lg"
+              title="How would you like to reach us?"
+            />
+          </div>
+          <p>For a specific day, call, text, or email us.</p>
         </div>
       </section>
-
-      <CtaBand
-        title="Book your pickup"
-        text="Checkout on this page to book a Colorado Springs area pickup."
-      />
-
-      <SpecificDayBand />
-
-      <p className="bb-landing__disclaimer">
-        Bagster® is a registered trademark of Waste Management, Inc. Bag Buddy
-        Dumpsters is an independent company and is not affiliated with, endorsed
-        by, or sponsored by Waste Management.
-      </p>
     </div>
   );
 }
@@ -300,79 +291,95 @@ function BookPickupStart({
   );
 }
 
-function CheckoutCard({pricing}: {pricing: ProductPricing}) {
-  return (
-    <div className="bb-landing__checkout">
-      <div className="bb-card">
-        <h2 className="bb-landing__checkout-title">
-          Book your Colorado Springs pickup
-        </h2>
-        {pricing.price !== null ? (
-          <p className="bb-book__area-price">
-            {formatUsd(pricing.price)} <small>{pricing.unit}</small>
-          </p>
-        ) : null}
-        <p className="bb-landing__window">{SITE.pickupPromise}</p>
+type IconName = 'pin' | 'clock' | 'tie' | 'truck' | 'shop' | 'bag' | 'weight';
 
-        <div className="bb-landing__contacts">
-          <ContactSheet
-            label="Need a specific day?"
-            buttonClassName="bb-btn bb-btn--outline bb-btn--lg"
-            title="How would you like to reach us?"
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
+const ICON_PATHS: Record<IconName, ReactNode> = {
+  pin: (
+    <>
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  tie: (
+    <>
+      <path d="M5 8h14l-2 13H7L5 8Z" />
+      <path d="M8 8V6a4 4 0 0 1 8 0v2M9 12h6" />
+    </>
+  ),
+  truck: (
+    <>
+      <path d="M2 16h12V8H2v8ZM14 11h4l4 4v1h-2" />
+      <circle cx="6.5" cy="17.5" r="2" />
+      <circle cx="16.5" cy="17.5" r="2" />
+      <path d="M9 17.5h5M6 8V3l10 3v3" />
+    </>
+  ),
+  shop: (
+    <>
+      <path d="M3 10l2-6h14l2 6" />
+      <path d="M4 10v10h16V10M3 10h18" />
+      <path d="M10 20v-6h4v6" />
+    </>
+  ),
+  bag: (
+    <>
+      <path d="M5 7h14v14H5V7ZM9 7V5a3 3 0 0 1 6 0v2M9 14l2 2 4-4" />
+    </>
+  ),
+  weight: (
+    <>
+      <path d="M7 8h10l4 13H3L7 8Z" />
+      <circle cx="12" cy="5" r="2" />
+    </>
+  ),
+};
 
-function SpecificDayBand() {
-  const titleId = useId();
+function Icon({name}: {name: IconName}) {
   return (
-    <section className="bb-specific-day" aria-labelledby={titleId}>
-      <div className="bb-container bb-specific-day__inner">
-        <div>
-          <h2 id={titleId} className="bb-specific-day__title">
-            Need a specific day?
-          </h2>
-          <p>Call, text, or email us and we&rsquo;ll set it up.</p>
-        </div>
-        <ContactSheet
-          label="Contact"
-          buttonClassName="bb-btn bb-btn--lg bb-specific-day__btn"
-          title="How would you like to reach us?"
-        />
-      </div>
-    </section>
-  );
-}
-
-function CtaBand({title, text}: {title: string; text: string}) {
-  const titleId = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-  return (
-    <section
-      className="bb-section bb-section--tint bb-landing-cta"
-      aria-labelledby={titleId}
+    <svg
+      className="bb-lite__icon"
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
     >
-      <div className="bb-container bb-narrow">
-        <h2 id={titleId} className="bb-section__title">
-          {title}
-        </h2>
-        <p className="bb-section__intro">{text}</p>
-        <div className="bb-cta-row">
-          <a
-            className="bb-btn bb-btn--yellow bb-btn--lg"
-            href={`#${CHECKOUT_ID}`}
-            onClick={scrollToCheckout}
-          >
-            Book your pickup
-          </a>
-        </div>
-      </div>
-    </section>
+      {ICON_PATHS[name]}
+    </svg>
+  );
+}
+
+function Accordion({
+  id,
+  title,
+  icon,
+  children,
+}: {
+  id: string;
+  title: string;
+  icon: IconName;
+  children: ReactNode;
+}) {
+  return (
+    <details className="bb-lite__accordion" id={id}>
+      <summary>
+        <Icon name={icon} />
+        <h3>{title}</h3>
+        <span className="bb-lite__toggle" aria-hidden="true" />
+      </summary>
+      <div className="bb-lite__accordion-body">{children}</div>
+    </details>
   );
 }
 

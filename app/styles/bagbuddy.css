@@ -1778,15 +1778,6 @@ aside header h3 {
   white-space: normal;
 }
 
-.bb-landing__disclaimer {
-  color: var(--bb-muted);
-  font-size: 0.8rem;
-  line-height: 1.55;
-  margin: 0 auto;
-  max-width: 1180px;
-  padding: 0 1.1rem 2.5rem;
-}
-
 @media (min-width: 48em) {
   .bb-landing-hero {
     padding: 2.5rem 0 3rem;
@@ -2849,8 +2840,7 @@ body {
 .bb-footer__brand p {
   font-size: 1.0625rem;
 }
-.bb-footer__legal,
-.bb-landing__disclaimer {
+.bb-footer__legal {
   font-size: 0.875rem;
 }
 .bb-footer__legal {
