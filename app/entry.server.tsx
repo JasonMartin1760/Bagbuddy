@@ -6,6 +6,7 @@ import {
   type HydrogenRouterContextProvider,
 } from '@shopify/hydrogen';
 import type {EntryContext} from 'react-router';
+import {getCheckoutDomain} from '~/lib/seo';
 
 export default async function handleRequest(
   request: Request,
@@ -16,7 +17,7 @@ export default async function handleRequest(
 ) {
   const {nonce, header, NonceProvider} = createContentSecurityPolicy({
     shop: {
-      checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN,
+      checkoutDomain: getCheckoutDomain(context.env),
       storeDomain: context.env.PUBLIC_STORE_DOMAIN,
     },
     scriptSrc: [
