@@ -112,7 +112,7 @@ export default function DumpsterBagPickupLanding() {
       >
         <div className="bb-container bb-landing__hero-inner">
           <h1 className="bb-hero__title bb-hero__title-main">
-            Dumpster Bag &amp; Bagster® Pickup Service
+            Bagster® Pickup &amp; Dumpster Bag Pickup Service
           </h1>
 
           {/* The real booking start button (extras + hazmat step, then
