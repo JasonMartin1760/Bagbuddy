@@ -451,3 +451,31 @@
     align-self: start;
   }
 }
+
+/* Homepage only: numbered steps under "How It Works". */
+.bb-home .bb-home__how .bb-section__title {
+  margin-bottom: 0.25rem;
+}
+
+.bb-home .bb-home__how-subtitle {
+  color: #472f92;
+  font-family: var(--bb-font-heading);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 1rem;
+}
+
+.bb-lite__steps .bb-lite__icon.bb-lite__number {
+  align-items: center;
+  background: #f4eb27;
+  color: #472f92;
+  display: flex;
+  font-family: var(--bb-font-heading);
+  font-size: 1.5rem;
+  font-weight: 400;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  text-align: center;
+}

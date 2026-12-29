@@ -96,6 +96,15 @@ export function LiteIcon({name}: {name: LiteIconName}) {
   );
 }
 
+/** Yellow numbered circle, the same size as the step icon circles. */
+export function LiteNumber({number}: {number: number}) {
+  return (
+    <span className="bb-lite__icon bb-lite__number" aria-hidden="true">
+      {number}
+    </span>
+  );
+}
+
 /** White rounded card with an icon, a title and a purple + that expands. */
 export function LiteAccordion({
   id,

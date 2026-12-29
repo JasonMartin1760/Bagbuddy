@@ -12,8 +12,7 @@ import {
 } from '~/components/bagbuddy/InfoBlocks';
 import {
   LiteAccordion,
-  LiteIcon,
-  type LiteIconName,
+  LiteNumber,
 } from '~/components/bagbuddy/Compact';
 import landingStyles from '~/styles/landing.css?url';
 import {
@@ -193,10 +192,11 @@ export default function Homepage() {
           <h2 id="how-title" className="bb-section__title">
             How It Works
           </h2>
+          <p className="bb-home__how-subtitle">As easy as 1-2-3</p>
           <ol className="bb-lite__steps bb-home__steps">
             {HOW_IT_WORKS.map((step, index) => (
               <li key={step.title}>
-                <LiteIcon name={STEP_ICONS[index] ?? 'bag'} />
+                <LiteNumber number={index + 1} />
                 <div className="bb-home__step-body">
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
@@ -337,9 +337,6 @@ export default function Homepage() {
     </div>
   );
 }
-
-/** Icon for each "How It Works" step, in order. */
-const STEP_ICONS: readonly LiteIconName[] = ['shop', 'bag', 'truck'];
 
 /** Google rating trust bar. Hidden until SITE.googleRating is set. */
 function TrustBar() {
