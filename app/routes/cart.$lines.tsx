@@ -1,5 +1,6 @@
 import {redirect} from 'react-router';
 import type {Route} from './+types/cart.$lines';
+import {knownPickupArea, resolvePickupAreas} from '~/lib/pickupZipGate.server';
 
 /**
  * Automatically creates a new cart based on the URL and redirects straight to checkout.
@@ -33,6 +34,18 @@ export async function loader({request, context, params}: Route.LoaderArgs) {
       quantity,
     };
   });
+
+  // Pickup links must go through the zip check. Bag links continue unchanged.
+  if (linesMap.some((line) => knownPickupArea(line.merchandiseId))) {
+    return redirect('/book-pickup');
+  }
+  const areaOf = await resolvePickupAreas(
+    context.storefront,
+    linesMap.map((line) => line.merchandiseId),
+  );
+  if (linesMap.some((line) => areaOf(line.merchandiseId))) {
+    return redirect('/book-pickup');
+  }
 
   const url = new URL(request.url);
   const searchParams = new URLSearchParams(url.search);

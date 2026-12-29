@@ -115,6 +115,10 @@ export function FeesStepPurchase({
             ? {selectedVariant: mainVariant.selectedVariant}
             : {}),
           attributes: [
+            // Only the dedicated ads landing page uses this component now.
+            // Jason chose to skip the zip check there because ads are
+            // geo-targeted.
+            {key: '_Ad landing page', value: 'Yes'},
             {key: mainAttributeKey, value: 'Yes'},
             {key: 'No hazardous materials confirmed', value: 'Yes'},
             ...(showDriverNotes ? [CHECKOUT_ADDRESS_ATTRIBUTE] : []),

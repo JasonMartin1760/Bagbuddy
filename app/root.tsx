@@ -159,7 +159,11 @@ function loadDeferredData({context}: Route.LoaderArgs) {
   // The site footer is built from app/config/site.ts, so the Shopify footer
   // menu isn't fetched (one less Storefront API call per page).
   return {
-    cart: cart.get(),
+    cart: cart.get().then(async (current) => {
+      if (!current) return current;
+      const {sanitizePickupCart} = await import('~/lib/pickupZipGate.server');
+      return sanitizePickupCart(current);
+    }),
     isLoggedIn: customerAccount.isLoggedIn(),
   };
 }
