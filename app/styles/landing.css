@@ -11,13 +11,41 @@
 }
 
 .bb-landing--lite .bb-landing-hero h1 {
+  --bb-landing-heading-size: clamp(2.1rem, 9.5vw, 4rem);
+  align-items: center;
   color: var(--bb-yellow);
-  font-size: clamp(2.1rem, 9.5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--bb-landing-heading-size);
   letter-spacing: 0;
-  line-height: 1.04;
-  margin: 0.25rem auto 1.25rem;
+  line-height: 1.08;
+  margin: 1.35rem auto 1.25rem;
+  text-align: center;
   text-shadow: 0 4px 0 rgb(20 10 50 / 0.35);
   text-wrap: balance;
+}
+
+.bb-landing--lite .bb-landing-hero h1 > span {
+  display: block;
+}
+
+/* Keep the same font size and height on every line. On narrow screens,
+   narrow only the width of the longer third line so it stays on one line. */
+.bb-landing--lite .bb-landing-hero h1 > .bb-landing__title-last {
+  flex-shrink: 0;
+  transform: scaleX(
+    min(
+      1,
+      tan(
+        atan2(
+          calc(100vw - 24px),
+          calc(var(--bb-landing-heading-size) * 10.9)
+        )
+      )
+    )
+  );
+  white-space: nowrap;
+  width: max-content;
 }
 
 .bb-landing--lite .bb-landing__book-top {

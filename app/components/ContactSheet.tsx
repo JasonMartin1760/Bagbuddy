@@ -1,5 +1,6 @@
 import {useId, useRef} from 'react';
 import {SITE, phoneHref} from '~/config/site';
+import {DialogBack} from '~/components/bagbuddy/DialogBack';
 
 /**
  * "Contact" button that opens a small sheet with three big buttons:
@@ -11,11 +12,13 @@ export function ContactSheet({
   buttonClassName = 'bb-btn bb-btn--purple bb-btn--lg',
   title = 'How would you like to reach us?',
   emailSubject = 'Pickup request',
+  subtleBack = false,
 }: {
   label?: string;
   buttonClassName?: string;
   title?: string;
   emailSubject?: string;
+  subtleBack?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -59,13 +62,17 @@ export function ContactSheet({
               <span className="bb-contact-sheet__detail">{SITE.email}</span>
             </a>
           </div>
-          <button
-            type="button"
-            className="bb-contact-sheet__close"
-            onClick={() => dialogRef.current?.close()}
-          >
-            Close
-          </button>
+          {subtleBack ? (
+            <DialogBack onClick={() => dialogRef.current?.close()} />
+          ) : (
+            <button
+              type="button"
+              className="bb-contact-sheet__close"
+              onClick={() => dialogRef.current?.close()}
+            >
+              Close
+            </button>
+          )}
         </div>
       </dialog>
     </>

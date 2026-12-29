@@ -1,6 +1,10 @@
 import {useId, useRef, useState} from 'react';
 import type {OptimisticCartLineInput} from '@shopify/hydrogen';
 import {AddToCartButton} from '~/components/AddToCartButton';
+import {
+  BookingLastCheck,
+  BookingQuestion,
+} from '~/components/bagbuddy/BookingDialogSteps';
 import {ADDITIONAL_FEES, formatUsd} from '~/config/pricing';
 import type {FeeVariant} from '~/lib/feeVariants';
 import {CHECKOUT_ADDRESS_ATTRIBUTE} from '~/components/bagbuddy/DriverNotes';
@@ -12,8 +16,6 @@ type MainVariant = {
 };
 
 const MAX_PER_FEE = 10;
-const NOT_ALLOWED_ID = 'not-allowed';
-const NOT_ALLOWED_HREF = `/#${NOT_ALLOWED_ID}`;
 
 /** Short fee labels for the pickup flow (prices come from pricing.ts). */
 const SHORT_FEE_LABEL: Record<string, string> = {
@@ -27,7 +29,7 @@ const SHORT_FEE_LABEL: Record<string, string> = {
  *   2a. Yes/no question about extra-charge items (TV, large electronic,
  *       mattress, box spring). Yes -> 2b, No -> 3 with no fees.
  *   2b. "Anything extra in the bag?" (fee quantities) -> Continue
- *   3. "One last check" (required hazmat checkbox + total) -> Go to checkout
+ *   3. "One last check" (required hazmat checkbox) -> Continue to checkout
  * Adds the pickup and any fee lines to the cart and goes straight to Shopify
  * checkout. The pickup line records "Add-on items reviewed" and "No hazardous
  * materials confirmed", same as the older fees step.
@@ -36,15 +38,12 @@ export function PickupSteps({
   mainVariant,
   zip,
   feeVariants,
-  pickupPrice,
   afterStart,
 }: {
   mainVariant: MainVariant;
   /** Zip checked by the booking page; verified again by the cart action. */
   zip?: string;
   feeVariants: readonly FeeVariant[];
-  /** Area pickup price shown in the total line. */
-  pickupPrice: number | null;
   /** Shown directly below the Continue button (specific-day contact). */
   afterStart?: React.ReactNode;
 }) {
@@ -77,12 +76,6 @@ export function PickupSteps({
     const qty = variant ? (quantities[variant.id] ?? 0) : 0;
     return {fee, variant, qty};
   });
-  // Fees only count when the shopper said yes to extra-charge items.
-  const extras =
-    hasExtras === true
-      ? fees.reduce((sum, {fee, qty}) => sum + (fee.price ?? 0) * qty, 0)
-      : 0;
-
   const lines: OptimisticCartLineInput[] = [
     {
       merchandiseId: mainVariant.id,
@@ -123,47 +116,20 @@ export function PickupSteps({
         onClose={() => setNoHazards(false)}
       >
         {screen === 'ask' ? (
-          <div className="bb-fees-step__inner">
-            <p className="bb-fees-step__eyebrow">Step 2 of 3</p>
-            <p className="bb-fees-step__extra-note">
-              Some items have extra charges, such as TVs, mattresses and box
-              springs.
-            </p>
-            <h2 id={titleId} className="bb-fees-step__title">
-              Is there a TV, large electronic item, mattress or box spring in
-              your dumpster bag?
-            </h2>
-            <div className="bb-fees-step__yesno">
-              <button
-                type="button"
-                className="bb-btn bb-btn--yellow bb-btn--lg"
-                onClick={() => {
-                  setHasExtras(true);
-                  setScreen('fees');
-                }}
-              >
-                Yes
-              </button>
-              <button
-                type="button"
-                className="bb-btn bb-btn--outline bb-btn--lg"
-                onClick={() => {
-                  setHasExtras(false);
-                  setQuantities({});
-                  setScreen('check');
-                }}
-              >
-                No
-              </button>
-            </div>
-            <button
-              type="button"
-              className="bb-pickup-steps__back"
-              onClick={() => dialogRef.current?.close()}
-            >
-              Back
-            </button>
-          </div>
+          <BookingQuestion
+            titleId={titleId}
+            eyebrow="Step 2 of 3"
+            onYes={() => {
+              setHasExtras(true);
+              setScreen('fees');
+            }}
+            onNo={() => {
+              setHasExtras(false);
+              setQuantities({});
+              setScreen('check');
+            }}
+            onBack={() => dialogRef.current?.close()}
+          />
         ) : screen === 'fees' ? (
           <div className="bb-fees-step__inner">
             <p className="bb-fees-step__eyebrow">Step 2 of 3</p>
@@ -224,43 +190,20 @@ export function PickupSteps({
             </div>
             <button
               type="button"
-              className="bb-pickup-steps__back"
+              className="bb-dialog-back"
               onClick={() => setScreen('ask')}
             >
               Back
             </button>
           </div>
         ) : (
-          <div className="bb-fees-step__inner">
-            <p className="bb-fees-step__eyebrow">Step 3 of 3</p>
-            <h2 id={titleId} className="bb-fees-step__title">
-              One last check
-            </h2>
-            <label className="bb-fees-step__ack" htmlFor={hazardId}>
-              <input
-                id={hazardId}
-                type="checkbox"
-                checked={noHazards}
-                onChange={(event) => setNoHazards(event.target.checked)}
-              />
-              <span>The dumpster bag has no hazardous materials in it.</span>
-            </label>
-            <p className="bb-pickup-steps__allowed">
-              <a
-                className="bb-btn bb-btn--outline bb-not-allowed-btn"
-                href={NOT_ALLOWED_HREF}
-                onClick={() => dialogRef.current?.close()}
-              >
-                See what&rsquo;s not allowed
-              </a>
-            </p>
-            {pickupPrice !== null ? (
-              <p className="bb-pickup-steps__total">
-                Pickup {formatUsd(pickupPrice)} + extras {formatUsd(extras)} ={' '}
-                <strong>{formatUsd(pickupPrice + extras)}</strong>
-              </p>
-            ) : null}
-            <div className="bb-fees-step__actions">
+          <BookingLastCheck
+            titleId={titleId}
+            hazardId={hazardId}
+            eyebrow="Step 3 of 3"
+            checked={noHazards}
+            onCheckedChange={setNoHazards}
+            checkout={
               <AddToCartButton
                 className="bb-btn bb-btn--yellow bb-btn--lg"
                 disabled={!noHazards || !zip}
@@ -268,17 +211,12 @@ export function PickupSteps({
                 redirectToCheckout
                 pendingLabel="Sending you to checkout…"
               >
-                Go to checkout
+                Continue to checkout
               </AddToCartButton>
-            </div>
-            <button
-              type="button"
-              className="bb-pickup-steps__back"
-              onClick={() => setScreen(hasExtras === true ? 'fees' : 'ask')}
-            >
-              Back
-            </button>
-          </div>
+            }
+            onNotAllowed={() => dialogRef.current?.close()}
+            onBack={() => setScreen(hasExtras === true ? 'fees' : 'ask')}
+          />
         )}
       </dialog>
     </div>

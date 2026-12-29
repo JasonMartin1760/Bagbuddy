@@ -22,7 +22,6 @@ export const ALLOWED = {
     'Used oil or automotive fluids',
     'Batteries (car batteries, lead-acid batteries, etc.)',
     'Tires',
-    'Infectious or medical waste',
   ],
   conditional: [
     'Paint cans: only if the paint is completely dried out and the lid is removed.',

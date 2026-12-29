@@ -1,5 +1,10 @@
 import {useId, useRef, useState, type ReactNode} from 'react';
 import type {OptimisticCartLineInput} from '@shopify/hydrogen';
+import {
+  BookingLastCheck,
+  BookingQuestion,
+} from '~/components/bagbuddy/BookingDialogSteps';
+import {DialogBack} from '~/components/bagbuddy/DialogBack';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
 import {ADDITIONAL_FEES, formatUsd} from '~/config/pricing';
@@ -155,49 +160,19 @@ export function FeesStepPurchase({
         onClose={() => setNoHazards(false)}
       >
         {screen === 'ask' ? (
-          <div className="bb-fees-step__inner">
-            {stepLabel ? (
-              <p className="bb-fees-step__eyebrow">{stepLabel}</p>
-            ) : null}
-            <p className="bb-fees-step__extra-note">
-              Some items have extra charges, such as TVs, mattresses and box
-              springs.
-            </p>
-            <h2 id={titleId} className="bb-fees-step__title">
-              Is there a TV, large electronic item, mattress or box spring in
-              your dumpster bag?
-            </h2>
-            <div className="bb-fees-step__yesno">
-              <button
-                type="button"
-                className="bb-btn bb-btn--yellow bb-btn--lg"
-                onClick={() => {
-                  setHasExtras(true);
-                  setScreen('fees');
-                }}
-              >
-                Yes
-              </button>
-              <button
-                type="button"
-                className="bb-btn bb-btn--outline bb-btn--lg"
-                onClick={() => {
-                  setHasExtras(false);
-                  setQuantities({});
-                  setScreen('check');
-                }}
-              >
-                No
-              </button>
-            </div>
-            <button
-              type="button"
-              className="bb-btn bb-btn--outline"
-              onClick={() => dialogRef.current?.close()}
-            >
-              Go back
-            </button>
-          </div>
+          <BookingQuestion
+            titleId={titleId}
+            onYes={() => {
+              setHasExtras(true);
+              setScreen('fees');
+            }}
+            onNo={() => {
+              setHasExtras(false);
+              setQuantities({});
+              setScreen('check');
+            }}
+            onBack={() => dialogRef.current?.close()}
+          />
         ) : screen === 'fees' ? (
           <div className="bb-fees-step__inner">
             {stepLabel ? (
@@ -260,42 +235,17 @@ export function FeesStepPurchase({
               >
                 Continue
               </button>
-              <button
-                type="button"
-                className="bb-btn bb-btn--outline"
-                onClick={() => setScreen('ask')}
-              >
-                Go back
-              </button>
             </div>
+            <DialogBack onClick={() => setScreen('ask')} />
           </div>
         ) : (
-          <div className="bb-fees-step__inner">
-            {stepLabel ? (
-              <p className="bb-fees-step__eyebrow">{stepLabel}</p>
-            ) : null}
-            <h2 id={titleId} className="bb-fees-step__title">
-              One last check
-            </h2>
-            <label className="bb-fees-step__ack" htmlFor={hazardId}>
-              <input
-                id={hazardId}
-                type="checkbox"
-                checked={noHazards}
-                onChange={(event) => setNoHazards(event.target.checked)}
-              />
-              <span>The dumpster bag has no hazardous materials in it.</span>
-            </label>
-            <p className="bb-pickup-steps__allowed">
-              <a
-                className="bb-btn bb-btn--outline bb-not-allowed-btn"
-                href={NOT_ALLOWED_HREF}
-                onClick={openNotAllowed}
-              >
-                See what&rsquo;s not allowed
-              </a>
-            </p>
-            <div className="bb-fees-step__actions">
+          <BookingLastCheck
+            titleId={titleId}
+            hazardId={hazardId}
+            eyebrow={stepLabel}
+            checked={noHazards}
+            onCheckedChange={setNoHazards}
+            checkout={
               <AddToCartButton
                 className="bb-btn bb-btn--yellow bb-btn--lg"
                 disabled={!ready || !available}
@@ -314,20 +264,17 @@ export function FeesStepPurchase({
               >
                 {submitLabel}
               </AddToCartButton>
-              <button
-                type="button"
-                className="bb-btn bb-btn--outline"
-                onClick={() => setScreen(hasExtras === true ? 'fees' : 'ask')}
-              >
-                Go back
-              </button>
-            </div>
-            {!ready ? (
-              <p className="bb-fees-step__hint">
-                Tick the box above to continue.
-              </p>
-            ) : null}
-          </div>
+            }
+            onNotAllowed={openNotAllowed}
+            hint={
+              !ready ? (
+                <p className="bb-fees-step__hint">
+                  Tick the box above to continue.
+                </p>
+              ) : null
+            }
+            onBack={() => setScreen(hasExtras === true ? 'fees' : 'ask')}
+          />
         )}
       </dialog>
     </div>
