@@ -1,5 +1,4 @@
-/* /dumpster-bag-pickup landing page only. Reuses the home page's hero,
-   section, and step styles; these rules adapt them to keep the page short. */
+/* Simplified /dumpster-bag-pickup landing page only. */
 .bb-landing--lite .bb-landing-hero {
   border-bottom: 5px solid var(--bb-yellow);
   padding: 1.25rem 0 1.5rem;
@@ -70,36 +69,86 @@
   width: 1.25rem;
 }
 
-.bb-landing--lite .bb-lite__section {
-  padding: 2rem 0;
+@media (min-width: 56em) {
+  .bb-landing--lite .bb-landing-hero {
+    padding: 3.25rem 0 3rem;
+  }
 }
 
-.bb-lite__details > .bb-container > .bb-section__intro {
-  margin-bottom: 1.25rem;
+.bb-landing--lite .bb-lite__section {
+  padding: 1.65rem 0;
+}
+
+.bb-landing--lite .bb-lite__section .bb-section__title {
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  margin-bottom: 1rem;
+}
+
+.bb-landing--lite .bb-lite__details-intro {
+  margin: 0 0 1rem;
+}
+
+.bb-lite__accordion-body a {
+  color: var(--bb-purple);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.bb-lite__steps {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bb-lite__steps li {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  text-align: center;
+}
+
+.bb-lite__steps .bb-lite__icon {
+  box-sizing: border-box;
+  background: var(--bb-purple);
+  border-radius: 50%;
+  color: var(--bb-yellow);
+  height: 3.5rem;
+  margin-bottom: 0.65rem;
+  padding: 0.85rem;
+  width: 3.5rem;
+}
+
+.bb-lite__steps h3 {
+  color: var(--bb-purple);
+  font-family: var(--bb-font-body);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 0.3rem;
+}
+
+.bb-lite__steps p {
+  color: var(--bb-ink);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  margin: 0;
 }
 
 .bb-lite__accordions {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
-.bb-landing--lite .bb-step h3,
-.bb-landing--lite .bb-lite__accordion summary h3 {
-  text-wrap: balance;
-}
-
-/* Alternate white and tinted panels, like the home page's detail sections. */
 .bb-lite__accordion {
-  background: var(--bb-purple-tint);
-  border: 1px solid #e6e0f5;
+  background: #fff;
+  border: 1px solid rgb(71 47 146 / 20%);
   border-radius: var(--bb-radius);
   overflow: hidden;
   scroll-margin-top: calc(var(--header-height) + 12px);
-}
-
-.bb-lite__accordion:nth-child(even) {
-  background: #fff;
-  border-color: rgb(71 47 146 / 30%);
 }
 
 .bb-lite__accordion > summary {
@@ -107,10 +156,10 @@
   color: var(--bb-purple);
   cursor: pointer;
   display: flex;
-  gap: 0.85rem;
+  gap: 0.7rem;
   list-style: none;
   min-height: 3.6rem;
-  padding: 1rem;
+  padding: 0.8rem 0.9rem;
 }
 
 .bb-lite__accordion > summary::-webkit-details-marker {
@@ -125,10 +174,10 @@
 .bb-lite__accordion summary h3 {
   color: var(--bb-purple);
   flex: 1;
-  font-family: var(--bb-font-heading);
-  font-size: clamp(1.2rem, 4.8vw, 1.75rem);
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--bb-font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
   margin: 0;
 }
 
@@ -139,11 +188,11 @@
   color: var(--bb-yellow);
   display: inline-flex;
   flex: none;
-  height: 1.9rem;
+  position: relative;
+  height: 1.7rem;
   justify-content: center;
   line-height: 1;
-  position: relative;
-  width: 1.9rem;
+  width: 1.7rem;
 }
 
 .bb-lite__toggle::before,
@@ -154,13 +203,13 @@
   height: 2px;
   left: 50%;
   position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 12px;
+  top: calc(50% - 1px);
+  transform: translateX(-50%);
+  width: 11px;
 }
 
 .bb-lite__toggle::after {
-  transform: translate(-50%, -50%) rotate(90deg);
+  transform: translateX(-50%) rotate(90deg);
 }
 
 .bb-lite__accordion[open] .bb-lite__toggle::after {
@@ -168,8 +217,8 @@
 }
 
 .bb-lite__accordion-body {
-  color: var(--bb-ink);
-  padding: 0 1rem 1.25rem;
+  border-top: 1px solid var(--bb-purple-tint);
+  padding: 1rem 0.9rem;
 }
 
 .bb-lite__accordion-body > :first-child {
@@ -180,37 +229,33 @@
   margin-bottom: 0;
 }
 
-.bb-landing--lite .bb-lite__accordion-body .bb-bullets {
-  margin: 0;
-  padding: 0;
-}
-
-.bb-landing--lite .bb-lite__accordion-body .bb-bullets li:last-child {
+.bb-lite__accordion-body ul,
+.bb-lite__accordion-body li:last-child {
   margin-bottom: 0;
 }
 
+.bb-landing--lite .bb-lite__accordion-body .bb-bullets {
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
 .bb-lite__accordion-body .bb-allowed {
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
 }
 
 .bb-lite__accordion-body .bb-allowed__col {
-  padding: 1rem;
+  padding: 0.85rem 0.85rem;
   scroll-margin-top: calc(var(--header-height) + 12px);
 }
 
-.bb-lite__accordion-body a {
-  color: var(--bb-purple);
-  font-weight: 700;
-  text-decoration: underline;
+.bb-lite__accordion-body .bb-allowed__col h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
 }
 
 .bb-lite__final {
-  background: linear-gradient(
-    140deg,
-    var(--bb-purple) 0%,
-    var(--bb-purple-darker) 100%
-  );
+  background: var(--bb-purple);
   border-top: 5px solid var(--bb-yellow);
   color: #fff;
   margin-bottom: 1.5rem;
@@ -239,58 +284,51 @@
 }
 
 @media (min-width: 48em) {
-  .bb-landing--lite .bb-lite__section {
-    padding: 3.5rem 0;
-  }
-
-  .bb-lite__accordion > summary {
-    padding: 1.5rem 1.75rem;
-  }
-
-  .bb-lite__accordion-body {
-    padding: 0 1.75rem 1.75rem;
-  }
-
-  .bb-lite__accordion-body .bb-allowed__col {
-    padding: 1.25rem 1.4rem;
-  }
-
   .bb-lite__final-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (min-width: 56em) {
-  .bb-landing--lite .bb-landing-hero {
-    padding: 3.25rem 0 3rem;
-  }
-}
-
-/* Keep the home page card design while saving some space on phones. */
-@media (max-width: 47.99em) {
-  .bb-landing--lite .bb-steps {
-    gap: 0.75rem;
-    margin-top: 1rem;
-  }
-
-  .bb-landing--lite .bb-step {
-    padding: 1.1rem;
-  }
-
-  .bb-landing--lite .bb-step__num {
+  .bb-lite__steps h3 {
     font-size: 1.15rem;
-    height: 2.25rem;
-    width: 2.25rem;
   }
 
-  .bb-landing--lite .bb-step h3 {
-    font-size: 1.35rem;
-    margin-top: 0.5rem;
+  .bb-lite__steps p {
+    font-size: 1rem;
   }
 }
 
-@media (min-width: 48em) and (max-width: 75em) {
-  .bb-landing--lite .bb-step h3 {
-    font-size: 1.35rem;
+/* On phones, each step is a row so the text reads left to right. */
+@media (max-width: 47.99em) {
+  .bb-lite__steps {
+    gap: 0.85rem;
+    grid-template-columns: 1fr;
+  }
+
+  .bb-lite__steps li {
+    column-gap: 0.85rem;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    text-align: left;
+  }
+
+  .bb-lite__steps .bb-lite__icon {
+    box-sizing: border-box;
+    align-self: center;
+    grid-row: 1 / span 2;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0.6rem;
+    width: 2.75rem;
+  }
+
+  .bb-lite__steps h3 {
+    align-self: end;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .bb-lite__steps p {
+    align-self: start;
+    font-size: 0.98rem;
   }
 }
