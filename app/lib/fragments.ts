@@ -44,6 +44,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
         }
         product {
           handle
+          tags
           title
           id
           vendor
@@ -99,6 +100,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
         }
         product {
           handle
+          tags
           title
           id
           vendor

@@ -225,8 +225,7 @@ export function isServedZip(match: ServiceZip | null): match is ServiceZip {
 
 /**
  * Book Pickup link that carries a served zip, so the booking page shows
- * that area's price and pickup checkout. Area is derived from the zip;
- * `?area=` without a zip is still accepted for older links.
+ * that area's price and pickup checkout. Area is derived from the zip.
  */
 export function bookPickupHref(match: ServiceZip | null): string {
   return isServedZip(match) ? `/book-pickup?zip=${match.zip}` : '/book-pickup';
