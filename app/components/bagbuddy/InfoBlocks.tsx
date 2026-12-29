@@ -8,8 +8,10 @@ import {ALLOWED} from '~/data/content';
  */
 export function AllowedLists({
   headingLevel = 'h3',
+  notAllowed = ALLOWED.notAllowed,
 }: {
   headingLevel?: 'h3' | 'h4';
+  notAllowed?: readonly string[];
 }) {
   const Heading = headingLevel;
   return (
@@ -33,7 +35,7 @@ export function AllowedLists({
       <div className="bb-allowed__col bb-allowed__col--no" id="not-allowed">
         <Heading>Not Allowed</Heading>
         <ul>
-          {ALLOWED.notAllowed.map((item) => (
+          {notAllowed.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>

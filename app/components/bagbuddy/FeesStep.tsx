@@ -1,5 +1,6 @@
 import {useId, useRef, useState, type ReactNode} from 'react';
 import type {OptimisticCartLineInput} from '@shopify/hydrogen';
+import {DialogBack} from '~/components/bagbuddy/DialogBack';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
 import {ADDITIONAL_FEES, formatUsd} from '~/config/pricing';
@@ -159,11 +160,10 @@ export function FeesStepPurchase({
             {stepLabel ? (
               <p className="bb-fees-step__eyebrow">{stepLabel}</p>
             ) : null}
-            <p className="bb-fees-step__extra-note">
-              Some items have extra charges, such as TVs, mattresses and box
-              springs.
-            </p>
-            <h2 id={titleId} className="bb-fees-step__title">
+            <h2
+              id={titleId}
+              className="bb-fees-step__title bb-fees-step__question"
+            >
               Is there a TV, large electronic item, mattress or box spring in
               your dumpster bag?
             </h2>
@@ -190,13 +190,7 @@ export function FeesStepPurchase({
                 No
               </button>
             </div>
-            <button
-              type="button"
-              className="bb-btn bb-btn--outline"
-              onClick={() => dialogRef.current?.close()}
-            >
-              Go back
-            </button>
+            <DialogBack onClick={() => dialogRef.current?.close()} />
           </div>
         ) : screen === 'fees' ? (
           <div className="bb-fees-step__inner">
@@ -260,24 +254,21 @@ export function FeesStepPurchase({
               >
                 Continue
               </button>
-              <button
-                type="button"
-                className="bb-btn bb-btn--outline"
-                onClick={() => setScreen('ask')}
-              >
-                Go back
-              </button>
             </div>
+            <DialogBack onClick={() => setScreen('ask')} />
           </div>
         ) : (
-          <div className="bb-fees-step__inner">
+          <div className="bb-fees-step__inner bb-fees-step__inner--check">
             {stepLabel ? (
               <p className="bb-fees-step__eyebrow">{stepLabel}</p>
             ) : null}
             <h2 id={titleId} className="bb-fees-step__title">
               One last check
             </h2>
-            <label className="bb-fees-step__ack" htmlFor={hazardId}>
+            <label
+              className="bb-fees-step__ack bb-fees-step__ack--centered"
+              htmlFor={hazardId}
+            >
               <input
                 id={hazardId}
                 type="checkbox"
@@ -286,15 +277,6 @@ export function FeesStepPurchase({
               />
               <span>The dumpster bag has no hazardous materials in it.</span>
             </label>
-            <p className="bb-pickup-steps__allowed">
-              <a
-                className="bb-btn bb-btn--outline bb-not-allowed-btn"
-                href={NOT_ALLOWED_HREF}
-                onClick={openNotAllowed}
-              >
-                See what&rsquo;s not allowed
-              </a>
-            </p>
             <div className="bb-fees-step__actions">
               <AddToCartButton
                 className="bb-btn bb-btn--yellow bb-btn--lg"
@@ -314,19 +296,24 @@ export function FeesStepPurchase({
               >
                 {submitLabel}
               </AddToCartButton>
-              <button
-                type="button"
-                className="bb-btn bb-btn--outline"
-                onClick={() => setScreen(hasExtras === true ? 'fees' : 'ask')}
-              >
-                Go back
-              </button>
             </div>
+            <p className="bb-pickup-steps__allowed">
+              <a
+                className="bb-btn bb-btn--outline bb-not-allowed-btn"
+                href={NOT_ALLOWED_HREF}
+                onClick={openNotAllowed}
+              >
+                See what&rsquo;s not allowed
+              </a>
+            </p>
             {!ready ? (
               <p className="bb-fees-step__hint">
                 Tick the box above to continue.
               </p>
             ) : null}
+            <DialogBack
+              onClick={() => setScreen(hasExtras === true ? 'fees' : 'ask')}
+            />
           </div>
         )}
       </dialog>

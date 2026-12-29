@@ -14,10 +14,20 @@
   color: var(--bb-yellow);
   font-size: clamp(2.1rem, 9.5vw, 4rem);
   letter-spacing: 0;
-  line-height: 1.04;
-  margin: 0.25rem auto 1.25rem;
+  line-height: 1.08;
+  margin: 1.35rem auto 1.25rem;
+  text-align: center;
   text-shadow: 0 4px 0 rgb(20 10 50 / 0.35);
   text-wrap: balance;
+}
+
+.bb-landing--lite .bb-landing-hero h1 > span {
+  display: block;
+}
+
+/* The longest line fits across a phone screen without wrapping. */
+.bb-landing--lite .bb-landing-hero h1 > .bb-landing__title-last {
+  font-size: min(4rem, calc((100vw - 2.2rem) / 15));
 }
 
 .bb-landing--lite .bb-landing__book-top {

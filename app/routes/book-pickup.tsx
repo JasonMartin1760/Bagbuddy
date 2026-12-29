@@ -120,6 +120,7 @@ export default function BookPickup() {
       buttonClassName="bb-btn bb-btn--outline bb-btn--lg bb-buy__start bb-day-btn"
       title="Ask about a specific pickup day"
       emailSubject="Specific pickup day request"
+      subtleBack
     />
   );
 

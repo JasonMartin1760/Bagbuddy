@@ -109,7 +109,10 @@ export default function DumpsterBagPickupLanding() {
       >
         <div className="bb-container bb-landing__hero-inner">
           <h1 className="bb-hero__title bb-hero__title-main">
-            Bagster® Pickup &amp; Dumpster Bag Pickup Service
+            <span>Bagster® Pickup</span> <span>&amp;</span>{' '}
+            <span className="bb-landing__title-last">
+              Dumpster Bag Pickup Service
+            </span>
           </h1>
 
           {/* The real booking start button (extras + hazmat step, then
@@ -187,7 +190,14 @@ export default function DumpsterBagPickupLanding() {
           <div className="bb-lite__accordions">
             <LiteAccordion id="allowed" title={ALLOWED.title} icon="bag">
               <p>{ALLOWED.intro}</p>
-              <AllowedLists headingLevel="h3" />
+              <AllowedLists
+                headingLevel="h3"
+                notAllowed={ALLOWED.notAllowed.map((item) =>
+                  item === 'Infectious or medical waste'
+                    ? 'Medical waste'
+                    : item,
+                )}
+              />
             </LiteAccordion>
 
             <LiteAccordion
@@ -195,11 +205,13 @@ export default function DumpsterBagPickupLanding() {
               title="Where Can I Place My Dumpster Bag?"
               icon="pin"
             >
-              <p>
-                We pick up dumpster bags like the Bagster when they are placed
-                and filled according to the rules below.
-              </p>
-              <BulletList items={PLACEMENT.points} />
+              <BulletList
+                items={PLACEMENT.points.filter(
+                  (point) =>
+                    point !==
+                    "There must be a clear, safe path for the truck and the surface must be strong enough to support the truck's weight.",
+                )}
+              />
             </LiteAccordion>
 
             <LiteAccordion
@@ -207,7 +219,12 @@ export default function DumpsterBagPickupLanding() {
               title="How Full Can I Fill My Dumpster Bag?"
               icon="weight"
             >
-              <BulletList items={HOW_FULL.points} />
+              <BulletList
+                items={[
+                  'You can fill the bag completely full as long as the handles reach together or can be tied together. This is required so our crane can hook onto the bag safely.',
+                  ...HOW_FULL.points.slice(1),
+                ]}
+              />
             </LiteAccordion>
             <LiteAccordion
               id="buy-bag"
@@ -216,11 +233,11 @@ export default function DumpsterBagPickupLanding() {
             >
               <p>
                 See our{' '}
-                <Link to="/products/dumpster-bag">Bag Buddy dumpster bag</Link>{' '}
-                for size and ordering details.
+                <Link to="/products/dumpster-bag">Bag Buddy Dumpster Bag</Link>{' '}
+                for ordering and details.
               </p>
               <p>
-                You can also buy dumpster bags at Home Depot, Lowe&rsquo;s,
+                You can also buy a Bagster® bag at Home Depot, Lowe&rsquo;s,
                 Amazon, and many local hardware stores.
               </p>
             </LiteAccordion>
@@ -243,6 +260,7 @@ export default function DumpsterBagPickupLanding() {
               label="Need a specific day?"
               buttonClassName="bb-btn bb-btn--outline-light bb-btn--lg"
               title="How would you like to reach us?"
+              subtleBack
             />
           </div>
           <p>For a specific day, call, text, or email us.</p>

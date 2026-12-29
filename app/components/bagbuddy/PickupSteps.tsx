@@ -158,7 +158,7 @@ export function PickupSteps({
             </div>
             <button
               type="button"
-              className="bb-pickup-steps__back"
+              className="bb-dialog-back"
               onClick={() => dialogRef.current?.close()}
             >
               Back
@@ -224,7 +224,7 @@ export function PickupSteps({
             </div>
             <button
               type="button"
-              className="bb-pickup-steps__back"
+              className="bb-dialog-back"
               onClick={() => setScreen('ask')}
             >
               Back
@@ -273,7 +273,7 @@ export function PickupSteps({
             </div>
             <button
               type="button"
-              className="bb-pickup-steps__back"
+              className="bb-dialog-back"
               onClick={() => setScreen(hasExtras === true ? 'fees' : 'ask')}
             >
               Back
