@@ -1,11 +1,7 @@
 import {useEffect, type MouseEvent, type ReactNode} from 'react';
-import {useLoaderData} from 'react-router';
+import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/dumpster-bag-pickup';
-import {
-  AllowedLists,
-  BulletList,
-  FeeList,
-} from '~/components/bagbuddy/InfoBlocks';
+import {AllowedLists, BulletList} from '~/components/bagbuddy/InfoBlocks';
 import {ContactSheet} from '~/components/ContactSheet';
 import {SITE, pageTitle, phoneHref} from '~/config/site';
 import {
@@ -114,22 +110,10 @@ export default function DumpsterBagPickupLanding() {
         className="bb-hero bb-landing-hero"
         aria-label="Dumpster bag pickup"
       >
-        <div className="bb-container">
-          <h1>Dumpster Bag &amp; Bagster® Pickup Service</h1>
-          <p className="bb-landing__tagline">
-            Dumpster bags. When you need it, where you need it.
-          </p>
-          <p className="bb-landing__compact-price">
-            {PICKUP.price !== null ? (
-              <>
-                <strong>{formatUsd(PICKUP.price)} pickup</strong>, Colorado
-                Springs
-              </>
-            ) : null}
-            <span className="bb-landing__compact-brand">
-              Any brand, any size
-            </span>
-          </p>
+        <div className="bb-container bb-landing__hero-inner">
+          <h1 className="bb-hero__title bb-hero__title-main">
+            Dumpster Bag &amp; Bagster® Pickup Service
+          </h1>
 
           {/* The real booking start button (extras + hazmat step, then
               checkout), lifted to the top so it shows without scrolling. */}
@@ -164,77 +148,93 @@ export default function DumpsterBagPickupLanding() {
       </section>
 
       <section
-        className="bb-section bb-lite__section"
+        className="bb-section bb-section--purple bb-lite__section"
         aria-labelledby="how-pickup-title"
       >
-        <div className="bb-container bb-narrow">
+        <div className="bb-container">
           <h2 id="how-pickup-title" className="bb-section__title">
-            How pickup works
+            How It Works
           </h2>
-          <ol className="bb-lite__steps">
-            <li>
-              <Icon name="tie" />
-              <h3>Connect the handles</h3>
-              <p>So our crane can hook on.</p>
+          <ol className="bb-steps">
+            <li className="bb-step">
+              <span className="bb-step__num" aria-hidden="true">
+                1
+              </span>
+              <h3>Make sure the handles reach together</h3>
+              <p>This is required so our crane can hook onto the bag safely.</p>
             </li>
-            <li>
-              <Icon name="pin" />
+            <li className="bb-step">
+              <span className="bb-step__num" aria-hidden="true">
+                2
+              </span>
               <h3>Place where we can reach it</h3>
               <p>Leave a clear, safe path for the truck.</p>
             </li>
-            <li>
-              <Icon name="truck" />
-              <h3>We pick it up</h3>
-              <p>From your driveway or alley.</p>
+            <li className="bb-step">
+              <span className="bb-step__num" aria-hidden="true">
+                3
+              </span>
+              <picture className="bb-step__photo">
+                {SITE.truckImage.avifSrc ? (
+                  <source srcSet={SITE.truckImage.avifSrc} type="image/avif" />
+                ) : null}
+                <source srcSet={SITE.truckImage.src} type="image/webp" />
+                <img
+                  src={SITE.truckImage.fallbackSrc}
+                  alt={SITE.truckImage.alt}
+                  width={SITE.truckImage.width}
+                  height={SITE.truckImage.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <h3>Schedule pickup</h3>
+              <p>Book a pickup and our crane truck hauls it away.</p>
             </li>
           </ol>
         </div>
       </section>
 
       <section
-        className="bb-section bb-section--tint bb-lite__section"
+        className="bb-section bb-lite__section bb-lite__details"
         aria-labelledby="details-title"
       >
-        <div className="bb-container bb-narrow">
+        <div className="bb-container">
           <h2 id="details-title" className="bb-section__title">
             Pickup details
           </h2>
+          <p className="bb-section__intro">
+            Already have a filled dumpster bag, like the Bagster®? Book your
+            pickup online in minutes.
+          </p>
           <div className="bb-lite__accordions">
-            <Accordion id="fees" title="Price and extra fees" icon="tag">
-              <p>
-                Already have a filled dumpster bag, like the Bagster®? Book your
-                pickup online in minutes.
-              </p>
-              {PICKUP.price !== null ? (
-                <p className="bb-lite__price">
-                  <strong>{formatUsd(PICKUP.price)}</strong> {PICKUP.unit}
-                </p>
-              ) : null}
-              <BulletList
-                items={[
-                  'Crane-truck pickup of one filled dumpster bag',
-                  'Colorado Springs area',
-                  'Driveways and alleys',
-                ]}
-              />
-              <FeeList headingLevel="h3" />
+            <Accordion id="allowed" title={ALLOWED.title}>
+              <p className="bb-section__intro">{ALLOWED.intro}</p>
+              <AllowedLists headingLevel="h4" />
             </Accordion>
 
-            <Accordion id="allowed" title={ALLOWED.title} icon="bag">
-              <p>{ALLOWED.intro}</p>
-              <AllowedLists headingLevel="h3" />
-            </Accordion>
-
-            <Accordion id={PLACEMENT_ID} title={PLACEMENT.title} icon="pin">
-              <p>
+            <Accordion id={PLACEMENT_ID} title={PLACEMENT.title}>
+              <p className="bb-section__intro">
                 We pick up dumpster bags like the Bagster when they are placed
                 and filled according to the rules below.
               </p>
               <BulletList items={PLACEMENT.points} />
             </Accordion>
 
-            <Accordion id="how-full" title={HOW_FULL.title} icon="weight">
+            <Accordion id="how-full" title={HOW_FULL.title}>
               <BulletList items={HOW_FULL.points} />
+            </Accordion>
+
+            <Accordion id="buy-bag" title="Where can I buy a dumpster bag?">
+              <p>
+                See our{' '}
+                <Link to="/products/dumpster-bag">Bag Buddy dumpster bag</Link>{' '}
+                for size and ordering details.
+              </p>
+              <p>
+                You can also buy dumpster bags at Home Depot, Lowe&rsquo;s,
+                Amazon, and many local hardware stores.
+              </p>
             </Accordion>
           </div>
         </div>
@@ -310,7 +310,7 @@ function BookPickupStart({
   );
 }
 
-type IconName = 'pin' | 'clock' | 'tie' | 'truck' | 'tag' | 'bag' | 'weight';
+type IconName = 'pin' | 'clock';
 
 const ICON_PATHS: Record<IconName, ReactNode> = {
   pin: (
@@ -323,37 +323,6 @@ const ICON_PATHS: Record<IconName, ReactNode> = {
     <>
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
-    </>
-  ),
-  tie: (
-    <>
-      <path d="M5 8h14l-2 13H7L5 8Z" />
-      <path d="M8 8V6a4 4 0 0 1 8 0v2M9 12h6" />
-    </>
-  ),
-  truck: (
-    <>
-      <path d="M2 16h12V8H2v8ZM14 11h4l4 4v1h-2" />
-      <circle cx="6.5" cy="17.5" r="2" />
-      <circle cx="16.5" cy="17.5" r="2" />
-      <path d="M9 17.5h5M6 8V3l10 3v3" />
-    </>
-  ),
-  tag: (
-    <>
-      <path d="M3 12V3h9l9 9-9 9-9-9Z" />
-      <circle cx="7.5" cy="7.5" r="1" />
-    </>
-  ),
-  bag: (
-    <>
-      <path d="M5 7h14v14H5V7ZM9 7V5a3 3 0 0 1 6 0v2M9 14l2 2 4-4" />
-    </>
-  ),
-  weight: (
-    <>
-      <path d="M7 8h10l4 13H3L7 8Z" />
-      <circle cx="12" cy="5" r="2" />
     </>
   ),
 };
@@ -381,18 +350,15 @@ function Icon({name}: {name: IconName}) {
 function Accordion({
   id,
   title,
-  icon,
   children,
 }: {
   id: string;
   title: string;
-  icon: IconName;
   children: ReactNode;
 }) {
   return (
     <details className="bb-lite__accordion" id={id}>
       <summary>
-        <Icon name={icon} />
         <h3>{title}</h3>
         <span className="bb-lite__toggle" aria-hidden="true" />
       </summary>
