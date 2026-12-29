@@ -19,6 +19,7 @@ import {
   phoneHref,
 } from '~/config/site';
 import {TESTIMONIALS} from '~/config/testimonials';
+import {LANDING_PATH} from '~/lib/seo';
 import {
   LOWEST_PICKUP_PRICE,
   PRODUCT_PRICING,
@@ -38,7 +39,8 @@ export const meta: Route.MetaFunction = () => {
     {title: pageTitle('Dumpster Bag Pickup in Colorado Springs')},
     {
       name: 'description',
-      content: `Buy a ${SITE.bagSize.dims} dumpster bag that holds ${SITE.bagSize.capacity}, fill it on your own time and book a pickup. Serving Colorado Springs and the surrounding area.`,
+      content:
+        'Dumpster bag pickup in Colorado Springs and Woodland Park from $130. Buy a 3-cubic-yard bag for $30, or book a crane-truck pickup of your full bag online.',
     },
   ];
 };
@@ -243,6 +245,13 @@ export default function Homepage() {
           </h2>
           <p className="bb-section__intro">{WHY_DUMPSTER_BAG.intro}</p>
           <BulletList items={WHY_DUMPSTER_BAG.points} />
+          <p style={{marginTop: '1.25rem'}}>
+            Already have a full bag? Learn more about{' '}
+            <Link to={LANDING_PATH} style={{textDecoration: 'underline'}}>
+              dumpster bag pickup in Colorado Springs
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

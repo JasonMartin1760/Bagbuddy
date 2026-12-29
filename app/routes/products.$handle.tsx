@@ -19,6 +19,7 @@ import {FeesStepPurchase} from '~/components/bagbuddy/FeesStep';
 import {BagBuyBox} from '~/components/bagbuddy/BagBuyBox';
 import {loadFeeVariants, type FeeVariant} from '~/lib/feeVariants';
 import {productDataCache} from '~/lib/cache';
+import {LANDING_PATH} from '~/lib/seo';
 import {
   AllowedLists,
   BulletList,
@@ -56,10 +57,6 @@ export const meta: Route.MetaFunction = ({data}) => {
     handle === 'dumpster-bag' || data?.planned?.kind === 'dumpster-bag';
   return [
     {title: pageTitle(title)},
-    {
-      rel: 'canonical',
-      href: `/products/${handle}`,
-    },
     ...(isBag
       ? [
           {
@@ -343,11 +340,20 @@ function BagProductImage() {
 function ProductCrossLinks({kind}: {kind?: ProductKind}) {
   if (kind && isPickupKind(kind)) {
     return (
-      <p className="bb-muted bb-pdp__cross">
-        Pickup is priced by county.{' '}
-        <Link to={BOOK_PICKUP_PATH}>Check your zip code</Link> to make sure this
-        is your area. <Link to={BUY_BAG_PATH}>Need a bag?</Link>
-      </p>
+      <>
+        <p className="bb-muted bb-pdp__cross">
+          Pickup is priced by county.{' '}
+          <Link to={BOOK_PICKUP_PATH}>Check your zip code</Link> to make sure
+          this is your area. <Link to={BUY_BAG_PATH}>Need a bag?</Link>
+        </p>
+        <p className="bb-muted bb-pdp__cross">
+          Learn more about{' '}
+          <Link to={LANDING_PATH} style={{textDecoration: 'underline'}}>
+            dumpster bag pickup in Colorado Springs
+          </Link>
+          .
+        </p>
+      </>
     );
   }
   if (kind === 'dumpster-bag' || !kind) {

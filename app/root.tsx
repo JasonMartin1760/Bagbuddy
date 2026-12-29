@@ -9,6 +9,7 @@ import {
   Scripts,
   ScrollRestoration,
   useRouteLoaderData,
+  useLocation,
 } from 'react-router';
 import type {Route} from './+types/root';
 import favicon from '~/assets/favicon.svg';
@@ -17,6 +18,7 @@ import favicon32 from '~/assets/favicon-32.png';
 import appleTouchIcon from '~/assets/apple-touch-icon.png';
 import {pageTitle} from '~/config/site';
 import {HEADER_QUERY} from '~/lib/fragments';
+import {BUSINESS_JSON_LD, canonicalUrl, getCheckoutDomain} from '~/lib/seo';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
 import bagBuddyStyles from '~/styles/bagbuddy.css?url';
@@ -109,17 +111,14 @@ export async function loader(args: Route.LoaderArgs) {
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
     // Shopify's checkout host, used for cart permalinks (falls back to the
     // myshopify store domain, which serves the same checkout).
-    checkoutDomain:
-      env.PUBLIC_CHECKOUT_DOMAIN ||
-      env.PUBLIC_STORE_DOMAIN ||
-      'ubfvrt-e0.myshopify.com',
+    checkoutDomain: getCheckoutDomain(env),
     googleAds: getGoogleAdsConfig(env),
     shop: getShopAnalytics({
       storefront,
       publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
     }),
     consent: {
-      checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
+      checkoutDomain: getCheckoutDomain(env),
       storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
       withPrivacyBanner: false,
       // localize the privacy banner
@@ -167,6 +166,7 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 
 export function Layout({children}: {children?: React.ReactNode}) {
   const nonce = useNonce();
+  const location = useLocation();
 
   return (
     <html lang="en">
@@ -207,6 +207,13 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <meta
           name="twitter:image"
           content={`${SITE_URL}/images/bagbuddy-logo-color.png`}
+        />
+        <link rel="canonical" href={canonicalUrl(location.pathname)} />
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{__html: BUSINESS_JSON_LD}}
         />
         <Meta />
         <Links />

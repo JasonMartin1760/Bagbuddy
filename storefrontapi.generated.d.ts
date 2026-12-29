@@ -1307,6 +1307,22 @@ export type PredictiveSearchQuery = {
   }>;
 };
 
+export type SeoSitemapProductsQueryVariables = StorefrontAPI.Exact<{
+  [key: string]: never;
+}>;
+
+export type SeoSitemapProductsQuery = {
+  coloradoSprings?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'handle' | 'updatedAt'>
+  >;
+  woodlandPark?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'handle' | 'updatedAt'>
+  >;
+  bag?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Product, 'handle' | 'updatedAt'>
+  >;
+};
+
 interface GeneratedQueryTypes {
   '#graphql\n  query FeeVariants(\n    $country: CountryCode\n    $language: LanguageCode\n    $electronics: String!\n    $mattress: String!\n  ) @inContext(country: $country, language: $language) {\n    electronics: product(handle: $electronics) {\n      selectedOrFirstAvailableVariant {\n        id\n        availableForSale\n      }\n    }\n    mattress: product(handle: $mattress) {\n      selectedOrFirstAvailableVariant {\n        id\n        availableForSale\n      }\n    }\n  }\n': {
     return: FeeVariantsQuery;
@@ -1383,6 +1399,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query PredictiveSearch(\n    $country: CountryCode\n    $language: LanguageCode\n    $limit: Int!\n    $limitScope: PredictiveSearchLimitScope!\n    $term: String!\n    $types: [PredictiveSearchType!]\n  ) @inContext(country: $country, language: $language) {\n    predictiveSearch(\n      limit: $limit,\n      limitScope: $limitScope,\n      query: $term,\n      types: $types,\n    ) {\n      articles {\n        ...PredictiveArticle\n      }\n      collections {\n        ...PredictiveCollection\n      }\n      pages {\n        ...PredictivePage\n      }\n      products {\n        ...PredictiveProduct\n      }\n      queries {\n        ...PredictiveQuery\n      }\n    }\n  }\n  #graphql\n  fragment PredictiveArticle on Article {\n    __typename\n    id\n    title\n    handle\n    blog {\n      handle\n    }\n    image {\n      url\n      altText\n      width\n      height\n    }\n    trackingParameters\n  }\n\n  #graphql\n  fragment PredictiveCollection on Collection {\n    __typename\n    id\n    title\n    handle\n    image {\n      url\n      altText\n      width\n      height\n    }\n    trackingParameters\n  }\n\n  #graphql\n  fragment PredictivePage on Page {\n    __typename\n    id\n    title\n    handle\n    trackingParameters\n  }\n\n  #graphql\n  fragment PredictiveProduct on Product {\n    __typename\n    id\n    title\n    handle\n    trackingParameters\n    selectedOrFirstAvailableVariant(\n      selectedOptions: []\n      ignoreUnknownOptions: true\n      caseInsensitiveMatch: true\n    ) {\n      id\n      image {\n        url\n        altText\n        width\n        height\n      }\n      price {\n        amount\n        currencyCode\n      }\n    }\n  }\n\n  #graphql\n  fragment PredictiveQuery on SearchQuerySuggestion {\n    __typename\n    text\n    styledText\n    trackingParameters\n  }\n\n': {
     return: PredictiveSearchQuery;
     variables: PredictiveSearchQueryVariables;
+  };
+  '#graphql\n  query SeoSitemapProducts {\n    coloradoSprings: product(handle: "pickup-colorado-springs") {\n      handle\n      updatedAt\n    }\n    woodlandPark: product(handle: "pickup-woodland-park") {\n      handle\n      updatedAt\n    }\n    bag: product(handle: "dumpster-bag") {\n      handle\n      updatedAt\n    }\n  }\n': {
+    return: SeoSitemapProductsQuery;
+    variables: SeoSitemapProductsQueryVariables;
   };
 }
 
