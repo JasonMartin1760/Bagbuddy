@@ -3,6 +3,7 @@ import type {OptimisticCartLineInput} from '@shopify/hydrogen';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
 import {Link} from 'react-router';
+import {DialogBack} from '~/components/bagbuddy/DialogBack';
 import {formatUsd} from '~/config/pricing';
 import {BOOK_PICKUP_PATH, SITE} from '~/config/site';
 import {BAG_CHECKOUT_ADDRESS_ATTRIBUTE} from '~/components/bagbuddy/DriverNotes';
@@ -21,10 +22,10 @@ const ALLOWED_HREF = `/#${ALLOWED_ID}`;
 
 /**
  * Bag page buy box: quantity, "Buy now" and "Add to cart". Either button
- * opens a small sheet: the big yellow button that goes straight on (Shopify
- * checkout for Buy now, the cart for Add to cart), an optional one-line zip
+ * opens a small pop-up with the selected quantity, an optional one-line zip
  * check (same logic as the pickup flow) and a short red note about extra
- * disposal charges. Nothing is required.
+ * disposal charges. The big yellow button at the bottom goes straight on
+ * (Shopify checkout for Buy now, the cart for Add to cart). Nothing is required.
  */
 export function BagBuyBox({
   variant,
@@ -61,6 +62,8 @@ export function BagBuyBox({
     setMode(next);
     setShowZip(true);
     dialogRef.current?.showModal();
+    // Focus the pop-up itself so opening it doesn't bring up the keyboard.
+    dialogRef.current?.focus({preventScroll: true});
   }
   if (SITE.bagsComingSoon) {
     return (
@@ -164,56 +167,27 @@ export function BagBuyBox({
           Add to cart
         </button>
       </div>
-      {/* Compact sheet: the yellow button comes first so it's visible right
-          away (and above the iOS keyboard); the zip check is optional. */}
+      {/* The zip check is optional; the main button follows all content. */}
       <dialog
         ref={dialogRef}
         className="bb-bag-sheet"
-        aria-label={mode === 'checkout' ? 'Checkout' : 'Add to cart'}
+        aria-labelledby="bag-sheet-title"
+        tabIndex={-1}
       >
         <div className="bb-bag-sheet__inner">
-          <button
-            type="button"
-            className="bb-bag-sheet__x"
-            aria-label="Close"
-            onClick={() => dialogRef.current?.close()}
-          >
-            ×
-          </button>
-          {canAdd ? (
-            <AddToCartButton
-              className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
-              disabled={!hasVariant}
-              lines={lines}
-              redirectToCheckout={mode === 'checkout'}
-              pendingLabel={
-                mode === 'checkout' ? 'Going to checkout…' : 'Adding…'
-              }
-              onClick={() => {
-                if (mode === 'cart') {
-                  dialogRef.current?.close();
-                  open('cart');
-                }
-              }}
-            >
-              {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
-            </AddToCartButton>
-          ) : (
-            // Shopify inventory is 0, so the Storefront cart can't add it.
-            // Send the shopper through our site's cart link to Shopify
-            // checkout with the bag instead.
-            <a
-              className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
-              href={shopifyCartPermalink ?? undefined}
-              aria-disabled={!hasVariant}
-            >
-              {mode === 'checkout' ? 'Skip to checkout' : 'Skip and add to cart'}
-            </a>
-          )}
+          <div className="bb-bag-sheet__summary">
+            <h2 id="bag-sheet-title" className="bb-bag-sheet__title">
+              {quantity === 1 ? 'Buy a dumpster bag' : 'Buy dumpster bags'}
+            </h2>
+            <p>
+              {quantity} dumpster {quantity === 1 ? 'bag' : 'bags'}
+              {total}
+            </p>
+          </div>
           {showZip ? (
             <Suspense fallback={null}>
               <ZipChecker
-                heading="Want to make sure we serve your area before buying a bag?"
+                heading="Optional: check your pickup area"
                 variant="inline"
               />
             </Suspense>
@@ -237,6 +211,38 @@ export function BagBuyBox({
           >
             See what&rsquo;s allowed
           </a>
+
+          {canAdd ? (
+            <AddToCartButton
+              className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
+              disabled={!hasVariant}
+              lines={lines}
+              redirectToCheckout={mode === 'checkout'}
+              pendingLabel={
+                mode === 'checkout' ? 'Going to checkout…' : 'Adding…'
+              }
+              onClick={() => {
+                if (mode === 'cart') {
+                  dialogRef.current?.close();
+                  open('cart');
+                }
+              }}
+            >
+              {mode === 'checkout' ? 'Continue to checkout' : 'Add to cart'}
+            </AddToCartButton>
+          ) : (
+            // Shopify inventory is 0, so the Storefront cart can't add it.
+            // Send the shopper through our site's cart link to Shopify
+            // checkout with the bag instead.
+            <a
+              className="bb-btn bb-btn--yellow bb-btn--lg bb-bag-sheet__go"
+              href={shopifyCartPermalink ?? undefined}
+              aria-disabled={!hasVariant}
+            >
+              {mode === 'checkout' ? 'Continue to checkout' : 'Add to cart'}
+            </a>
+          )}
+          <DialogBack onClick={() => dialogRef.current?.close()} />
         </div>
       </dialog>
     </div>
