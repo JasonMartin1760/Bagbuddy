@@ -103,6 +103,8 @@ export function FeesStepPurchase({
     if (!target) return;
     event.preventDefault();
     dialogRef.current?.close();
+    const details = target.closest('details');
+    if (details) details.open = true;
     target.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
