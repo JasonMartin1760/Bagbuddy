@@ -260,12 +260,6 @@ export default function DumpsterBagPickupLanding() {
           <p>For a specific day, call, text, or email us.</p>
         </div>
       </section>
-
-      <p className="bb-landing__disclaimer">
-        Bagster® is a registered trademark of Waste Management, Inc. Bag Buddy
-        Dumpsters is an independent company and is not affiliated with, endorsed
-        by, or sponsored by Waste Management.
-      </p>
     </div>
   );
 }
