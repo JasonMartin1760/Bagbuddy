@@ -1,7 +1,8 @@
-import {useEffect, type MouseEvent, type ReactNode} from 'react';
+import {useEffect, type MouseEvent} from 'react';
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/dumpster-bag-pickup';
 import {AllowedLists, BulletList} from '~/components/bagbuddy/InfoBlocks';
+import {LiteAccordion, LiteIcon} from '~/components/bagbuddy/Compact';
 import {ContactSheet} from '~/components/ContactSheet';
 import {SITE, pageTitle, phoneHref} from '~/config/site';
 import {
@@ -136,11 +137,11 @@ export default function DumpsterBagPickupLanding() {
 
           <ul className="bb-lite__facts">
             <li>
-              <Icon name="pin" />
+              <LiteIcon name="pin" />
               <span>Colorado Springs and surrounding metro area</span>
             </li>
             <li>
-              <Icon name="clock" />
+              <LiteIcon name="clock" />
               <span>{SITE.pickupPromise}</span>
             </li>
           </ul>
@@ -157,17 +158,17 @@ export default function DumpsterBagPickupLanding() {
           </h2>
           <ol className="bb-lite__steps">
             <li>
-              <Icon name="tie" />
+              <LiteIcon name="tie" />
               <h3>Make sure the handles reach together</h3>
               <p>So our crane can hook on.</p>
             </li>
             <li>
-              <Icon name="pin" />
+              <LiteIcon name="pin" />
               <h3>Place where we can reach it</h3>
               <p>Leave a clear, safe path for the truck.</p>
             </li>
             <li>
-              <Icon name="truck" />
+              <LiteIcon name="truck" />
               <h3>We pick it up</h3>
               <p>From your driveway or alley.</p>
             </li>
@@ -188,12 +189,12 @@ export default function DumpsterBagPickupLanding() {
             minutes.
           </p>
           <div className="bb-lite__accordions">
-            <Accordion id="allowed" title={ALLOWED.title} icon="bag">
+            <LiteAccordion id="allowed" title={ALLOWED.title} icon="bag">
               <p>{ALLOWED.intro}</p>
               <AllowedLists headingLevel="h3" />
-            </Accordion>
+            </LiteAccordion>
 
-            <Accordion
+            <LiteAccordion
               id={PLACEMENT_ID}
               title="Where Can I Place My Dumpster Bag?"
               icon="pin"
@@ -203,16 +204,16 @@ export default function DumpsterBagPickupLanding() {
                 and filled according to the rules below.
               </p>
               <BulletList items={PLACEMENT.points} />
-            </Accordion>
+            </LiteAccordion>
 
-            <Accordion
+            <LiteAccordion
               id="how-full"
               title="How Full Can I Fill My Dumpster Bag?"
               icon="weight"
             >
               <BulletList items={HOW_FULL.points} />
-            </Accordion>
-            <Accordion
+            </LiteAccordion>
+            <LiteAccordion
               id="buy-bag"
               title="Where Can I Buy a Dumpster Bag?"
               icon="shop"
@@ -226,7 +227,7 @@ export default function DumpsterBagPickupLanding() {
                 You can also buy dumpster bags at Home Depot, Lowe&rsquo;s,
                 Amazon, and many local hardware stores.
               </p>
-            </Accordion>
+            </LiteAccordion>
           </div>
         </div>
       </section>
@@ -292,98 +293,6 @@ function BookPickupStart({
       submitLabel="Continue to checkout"
       intro={PICKUP_FEES_INTRO}
     />
-  );
-}
-
-type IconName = 'pin' | 'clock' | 'tie' | 'truck' | 'shop' | 'bag' | 'weight';
-
-const ICON_PATHS: Record<IconName, ReactNode> = {
-  pin: (
-    <>
-      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </>
-  ),
-  clock: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
-    </>
-  ),
-  tie: (
-    <>
-      <path d="M5 8h14l-2 13H7L5 8Z" />
-      <path d="M8 8V6a4 4 0 0 1 8 0v2M9 12h6" />
-    </>
-  ),
-  truck: (
-    <>
-      <path d="M2 16h12V8H2v8ZM14 11h4l4 4v1h-2" />
-      <circle cx="6.5" cy="17.5" r="2" />
-      <circle cx="16.5" cy="17.5" r="2" />
-      <path d="M9 17.5h5M6 8V3l10 3v3" />
-    </>
-  ),
-  shop: (
-    <>
-      <path d="M3 10l2-6h14l2 6" />
-      <path d="M4 10v10h16V10M3 10h18" />
-      <path d="M10 20v-6h4v6" />
-    </>
-  ),
-  bag: (
-    <>
-      <path d="M5 7h14v14H5V7ZM9 7V5a3 3 0 0 1 6 0v2M9 14l2 2 4-4" />
-    </>
-  ),
-  weight: (
-    <>
-      <path d="M7 8h10l4 13H3L7 8Z" />
-      <circle cx="12" cy="5" r="2" />
-    </>
-  ),
-};
-
-function Icon({name}: {name: IconName}) {
-  return (
-    <svg
-      className="bb-lite__icon"
-      viewBox="0 0 24 24"
-      width="24"
-      height="24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {ICON_PATHS[name]}
-    </svg>
-  );
-}
-
-function Accordion({
-  id,
-  title,
-  icon,
-  children,
-}: {
-  id: string;
-  title: string;
-  icon: IconName;
-  children: ReactNode;
-}) {
-  return (
-    <details className="bb-lite__accordion" id={id}>
-      <summary>
-        <Icon name={icon} />
-        <h3>{title}</h3>
-        <span className="bb-lite__toggle" aria-hidden="true" />
-      </summary>
-      <div className="bb-lite__accordion-body">{children}</div>
-    </details>
   );
 }
 
