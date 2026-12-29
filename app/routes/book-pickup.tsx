@@ -156,7 +156,6 @@ export default function BookPickup() {
                     zip={match?.zip}
                     mainVariant={pickupVariant}
                     feeVariants={feeVariants}
-                    pickupPrice={pickup.price}
                     afterStart={specificDayButton}
                   />
                 ) : (

@@ -111,7 +111,7 @@ export default function DumpsterBagPickupLanding() {
           <h1 className="bb-hero__title bb-hero__title-main">
             <span>Bagster® Pickup</span> <span>&amp;</span>{' '}
             <span className="bb-landing__title-last">
-              Dumpster Bag Pickup Service
+              Dumpster Bag Pickup
             </span>
           </h1>
 
@@ -190,14 +190,7 @@ export default function DumpsterBagPickupLanding() {
           <div className="bb-lite__accordions">
             <LiteAccordion id="allowed" title={ALLOWED.title} icon="bag">
               <p>{ALLOWED.intro}</p>
-              <AllowedLists
-                headingLevel="h3"
-                notAllowed={ALLOWED.notAllowed.map((item) =>
-                  item === 'Infectious or medical waste'
-                    ? 'Medical waste'
-                    : item,
-                )}
-              />
+              <AllowedLists headingLevel="h3" />
             </LiteAccordion>
 
             <LiteAccordion
