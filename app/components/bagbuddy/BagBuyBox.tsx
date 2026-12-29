@@ -17,12 +17,12 @@ const ZipChecker = lazy(() =>
 );
 
 const MAX_BAGS = 10;
-const ALLOWED_ID = 'allowed';
-const ALLOWED_HREF = `/#${ALLOWED_ID}`;
+const NOT_ALLOWED_ID = 'not-allowed';
+const NOT_ALLOWED_HREF = `/#${NOT_ALLOWED_ID}`;
 
 /**
  * Bag page buy box: quantity, "Buy now" and "Add to cart". Either button
- * opens a small pop-up with the selected quantity, an optional one-line zip
+ * opens a small pop-up with an optional zip
  * check (same logic as the pickup flow) and a short red note about extra
  * disposal charges. The big yellow button at the bottom goes straight on
  * (Shopify checkout for Buy now, the cart for Add to cart). Nothing is required.
@@ -171,46 +171,43 @@ export function BagBuyBox({
       <dialog
         ref={dialogRef}
         className="bb-bag-sheet"
-        aria-labelledby="bag-sheet-title"
+        aria-label={mode === 'checkout' ? 'Checkout' : 'Add to cart'}
         tabIndex={-1}
       >
         <div className="bb-bag-sheet__inner">
-          <div className="bb-bag-sheet__summary">
-            <h2 id="bag-sheet-title" className="bb-bag-sheet__title">
-              {quantity === 1 ? 'Buy a dumpster bag' : 'Buy dumpster bags'}
-            </h2>
-            <p>
-              {quantity} dumpster {quantity === 1 ? 'bag' : 'bags'}
-              {total}
-            </p>
+          <div className="bb-bag-sheet__card bb-bag-sheet__card--zip">
+            {showZip ? (
+              <Suspense fallback={null}>
+                <ZipChecker
+                  heading="Would you like to confirm we serve your area?"
+                  variant="inline"
+                />
+              </Suspense>
+            ) : null}
           </div>
-          {showZip ? (
-            <Suspense fallback={null}>
-              <ZipChecker
-                heading="Optional: check your pickup area"
-                variant="inline"
-              />
-            </Suspense>
-          ) : null}
-          <p className="bb-bag-sheet__note">
-            Some items have extra disposal charges, such as mattresses and large
-            electronics.
-          </p>
-          <a
-            className="bb-bag-sheet__allowed"
-            href={ALLOWED_HREF}
-            onClick={(event) => {
-              // The bag page has the allowed / not-allowed lists below; close
-              // the sheet and scroll there. Otherwise follow the link home.
-              const target = document.getElementById(ALLOWED_ID);
-              if (!target) return;
-              event.preventDefault();
-              dialogRef.current?.close();
-              target.scrollIntoView({behavior: 'smooth', block: 'start'});
-            }}
-          >
-            See what&rsquo;s allowed
-          </a>
+          <div className="bb-bag-sheet__card bb-bag-sheet__card--charges">
+            <p className="bb-bag-sheet__note">
+              Some items have extra disposal charges, such as mattresses and
+              large electronics.
+            </p>
+            <a
+              className="bb-btn bb-btn--outline bb-not-allowed-btn bb-bag-sheet__allowed"
+              href={NOT_ALLOWED_HREF}
+              onClick={(event) => {
+                // Same page: close the sheet and scroll to the Not Allowed
+                // list, as in the booking flow. Otherwise follow the link home.
+                const target = document.getElementById(NOT_ALLOWED_ID);
+                if (!target) return;
+                event.preventDefault();
+                dialogRef.current?.close();
+                const details = target.closest('details');
+                if (details) details.open = true;
+                target.scrollIntoView({behavior: 'smooth', block: 'start'});
+              }}
+            >
+              See what&rsquo;s not allowed
+            </a>
+          </div>
 
           {canAdd ? (
             <AddToCartButton
