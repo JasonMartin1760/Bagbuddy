@@ -21,7 +21,7 @@ type Viewport = 'desktop' | 'mobile';
 
 // Header logo (both without the tagline). Switch versions by changing this one line:
 // 'color' = original purple and yellow logo, 'purple' = all-purple logo.
-const HEADER_LOGO: 'color' | 'purple' = 'purple';
+const HEADER_LOGO: 'color' | 'purple' = 'color';
 const HEADER_LOGOS = {
   color: {name: 'bagbuddy-logo-color-notag', width: 640, height: 273},
   purple: {name: 'bagbuddy-logo-purple', width: 640, height: 272},

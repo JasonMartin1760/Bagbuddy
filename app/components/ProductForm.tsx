@@ -4,6 +4,8 @@ import type {
   Maybe,
   ProductOptionValueSwatch,
 } from '@shopify/hydrogen/storefront-api-types';
+import {BOOK_PICKUP_PATH} from '~/config/site';
+import {findProductPricing, isPickupKind} from '~/config/pricing';
 import {AddToCartButton} from './AddToCartButton';
 import {useAside} from './Aside';
 import type {ProductFragment} from 'storefrontapi.generated';
@@ -17,6 +19,25 @@ export function ProductForm({
 }) {
   const navigate = useNavigate();
   const {open} = useAside();
+  const handle = selectedVariant?.product?.handle;
+  const pricing = handle ? findProductPricing({handle}) : undefined;
+  if (
+    (pricing && isPickupKind(pricing.kind)) ||
+    handle?.startsWith('pickup-') ||
+    selectedVariant?.id === 'gid://shopify/ProductVariant/51745051017319' ||
+    selectedVariant?.id === 'gid://shopify/ProductVariant/51745051115623'
+  ) {
+    return (
+      <div className="product-form">
+        <Link
+          className="bb-btn bb-btn--yellow bb-btn--lg"
+          to={BOOK_PICKUP_PATH}
+        >
+          Schedule pickup
+        </Link>
+      </div>
+    );
+  }
   return (
     <div className="product-form">
       {productOptions.map((option) => {

@@ -15,10 +15,9 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import type {ProductFragment} from 'storefrontapi.generated';
 import {ProductPlaceholderImage} from '~/components/ProductItem';
 import {CallButton} from '~/components/bagbuddy/ContactButton';
-import {FeesStepPurchase} from '~/components/bagbuddy/FeesStep';
 import {BagBuyBox} from '~/components/bagbuddy/BagBuyBox';
-import {loadFeeVariants, type FeeVariant} from '~/lib/feeVariants';
 import {productDataCache} from '~/lib/cache';
+import {LANDING_PATH} from '~/lib/seo';
 import {
   AllowedLists,
   BulletList,
@@ -42,8 +41,6 @@ import {
 } from '~/config/site';
 import {
   ALLOWED,
-  PICKUP_FEES_INTRO,
-  PICKUP_FEES_SUBTEXT,
   getContentByKind,
   getProductContent,
   type ContentBlock,
@@ -56,10 +53,6 @@ export const meta: Route.MetaFunction = ({data}) => {
     handle === 'dumpster-bag' || data?.planned?.kind === 'dumpster-bag';
   return [
     {title: pageTitle(title)},
-    {
-      rel: 'canonical',
-      href: `/products/${handle}`,
-    },
     ...(isBag
       ? [
           {
@@ -116,17 +109,9 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   // The API handle might be localized, so redirect to the localized handle
   redirectIfHandleIsLocalized(request, {handle, data: product});
 
-  // The pickups' required add-ons step needs the fee variants.
-  const kind = findProductPricing(product)?.kind;
-  const feeVariants =
-    kind && isPickupKind(kind)
-      ? await loadFeeVariants(storefront, productDataCache(storefront))
-      : [];
-
   return {
     product,
     planned: null,
-    feeVariants,
   };
 }
 
@@ -144,18 +129,10 @@ export default function Product() {
   if (!data.product) {
     return <PlannedProduct pricing={data.planned} />;
   }
-  return (
-    <ShopifyProduct product={data.product} feeVariants={data.feeVariants} />
-  );
+  return <ShopifyProduct product={data.product} />;
 }
 
-function ShopifyProduct({
-  product,
-  feeVariants,
-}: {
-  product: ProductFragment;
-  feeVariants: FeeVariant[];
-}) {
+function ShopifyProduct({product}: {product: ProductFragment}) {
   // Optimistically selects a variant with given available variant information
   const selectedVariant = useOptimisticVariant(
     product.selectedOrFirstAvailableVariant,
@@ -214,19 +191,12 @@ function ShopifyProduct({
           {pricing?.kind === 'dumpster-bag' ? (
             <BagBuyBox variant={selectedVariant} unitPrice={pricing.price} />
           ) : pricing && isPickupKind(pricing.kind) ? (
-            <FeesStepPurchase
-              mainVariant={{...selectedVariant, selectedVariant}}
-              feeVariants={feeVariants}
-              mainAttributeKey="Add-on items reviewed"
-              showDriverNotes
-              goTo="checkout"
-              startLabel="Schedule pickup"
-              submitLabel="Continue to checkout"
-              intro={PICKUP_FEES_INTRO}
-              subtext={PICKUP_FEES_SUBTEXT}
-              stepLabel="Before checkout"
-              note="Next: tell us about any extra-cost items in your dumpster bag, then check out."
-            />
+            <Link
+              className="bb-btn bb-btn--yellow bb-btn--lg bb-buy__start"
+              to={BOOK_PICKUP_PATH}
+            >
+              Schedule pickup
+            </Link>
           ) : (
             <ProductForm
               productOptions={productOptions}
@@ -343,11 +313,20 @@ function BagProductImage() {
 function ProductCrossLinks({kind}: {kind?: ProductKind}) {
   if (kind && isPickupKind(kind)) {
     return (
-      <p className="bb-muted bb-pdp__cross">
-        Pickup is priced by county.{' '}
-        <Link to={BOOK_PICKUP_PATH}>Check your zip code</Link> to make sure this
-        is your area. <Link to={BUY_BAG_PATH}>Need a bag?</Link>
-      </p>
+      <>
+        <p className="bb-muted bb-pdp__cross">
+          Pickup is priced by county.{' '}
+          <Link to={BOOK_PICKUP_PATH}>Check your zip code</Link> to make sure
+          this is your area. <Link to={BUY_BAG_PATH}>Need a bag?</Link>
+        </p>
+        <p className="bb-muted bb-pdp__cross">
+          Learn more about{' '}
+          <Link to={LANDING_PATH} style={{textDecoration: 'underline'}}>
+            dumpster bag pickup in Colorado Springs
+          </Link>
+          .
+        </p>
+      </>
     );
   }
   if (kind === 'dumpster-bag' || !kind) {
