@@ -184,8 +184,8 @@ export default function DumpsterBagPickupLanding() {
             Pickup details
           </h2>
           <p className="bb-lite__details-intro">
-            Already have a filled dumpster bag, like the Bagster®? Book your
-            pickup online in minutes.
+            Already have a filled dumpster bag? Book your pickup online in
+            minutes.
           </p>
           <div className="bb-lite__accordions">
             <Accordion id="allowed" title={ALLOWED.title} icon="bag">
@@ -193,7 +193,11 @@ export default function DumpsterBagPickupLanding() {
               <AllowedLists headingLevel="h3" />
             </Accordion>
 
-            <Accordion id={PLACEMENT_ID} title={PLACEMENT.title} icon="pin">
+            <Accordion
+              id={PLACEMENT_ID}
+              title="Where Can I Place My Dumpster Bag?"
+              icon="pin"
+            >
               <p>
                 We pick up dumpster bags like the Bagster when they are placed
                 and filled according to the rules below.
@@ -201,12 +205,16 @@ export default function DumpsterBagPickupLanding() {
               <BulletList items={PLACEMENT.points} />
             </Accordion>
 
-            <Accordion id="how-full" title={HOW_FULL.title} icon="weight">
+            <Accordion
+              id="how-full"
+              title="How Full Can I Fill My Dumpster Bag?"
+              icon="weight"
+            >
               <BulletList items={HOW_FULL.points} />
             </Accordion>
             <Accordion
               id="buy-bag"
-              title="Where can I buy a dumpster bag?"
+              title="Where Can I Buy a Dumpster Bag?"
               icon="shop"
             >
               <p>
