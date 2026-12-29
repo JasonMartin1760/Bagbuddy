@@ -3,7 +3,7 @@ import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/dumpster-bag-pickup';
 import {AllowedLists, BulletList} from '~/components/bagbuddy/InfoBlocks';
 import {ContactSheet} from '~/components/ContactSheet';
-import {SITE, pageTitle, phoneHref} from '~/config/site';
+import {SITE, phoneHref} from '~/config/site';
 import {
   PRODUCT_PRICING,
   formatUsd,
@@ -14,7 +14,6 @@ import {ALLOWED, HOW_FULL, PICKUP_FEES_INTRO, PLACEMENT} from '~/data/content';
 import {FeesStepPurchase} from '~/components/bagbuddy/FeesStep';
 import {loadFeeVariants, type FeeVariant} from '~/lib/feeVariants';
 
-const PAGE_PATH = '/dumpster-bag-pickup';
 const CHECKOUT_ID = 'checkout';
 const PLACEMENT_ID = 'placement';
 const PICKUP = PRODUCT_PRICING['pickup-colorado-springs'];
@@ -33,8 +32,7 @@ const PICKUP_VARIANT_QUERY = `#graphql
   }
 ` as const;
 
-export async function loader({context, request}: Route.LoaderArgs) {
-  const canonicalUrl = new URL(PAGE_PATH, request.url).href;
+export async function loader({context}: Route.LoaderArgs) {
   const {storefront} = context;
   // Ad landing page: serve the variant lookups from Oxygen's cache so the
   // page doesn't wait on the Storefront API. Variant IDs don't change;
@@ -54,7 +52,6 @@ export async function loader({context, request}: Route.LoaderArgs) {
   const variant = product?.selectedOrFirstAvailableVariant;
 
   return {
-    canonicalUrl,
     variantId: variant?.id ?? null,
     variantAvailable: variant?.availableForSale ?? false,
     feeVariants,
@@ -65,15 +62,14 @@ export const links: Route.LinksFunction = () => [
   {rel: 'stylesheet', href: landingStyles},
 ];
 
-export const meta: Route.MetaFunction = ({data}) => {
+export const meta: Route.MetaFunction = () => {
   return [
-    {title: pageTitle('Dumpster Bag Pickup Service')},
+    {title: 'Dumpster Bag Pickup in Colorado Springs | Bag Buddy Dumpsters'},
     {
       name: 'description',
       content:
-        'Dumpster bag pickup service. Any brand, any size. Colorado Springs and surrounding metro area. Already have a filled dumpster bag, like the Bagster®? Book your pickup online in minutes. We pick up most bags within three business days.',
+        'Need dumpster bag pickup in Colorado Springs? Pickup from $130 for any brand or size. Book online in minutes; we pick up most bags within three business days.',
     },
-    {rel: 'canonical', href: data?.canonicalUrl ?? PAGE_PATH},
   ];
 };
 

@@ -9,10 +9,8 @@ import {productDataCache} from '~/lib/cache';
 import {BUY_BAG_PATH, SITE, phoneHref, pageTitle} from '~/config/site';
 import {HOW_FULL, PLACEMENT} from '~/data/content';
 import {
-  SERVICE_AREAS,
   findServiceZip,
   getServiceArea,
-  type ServiceAreaId,
   type ServiceZip,
 } from '~/data/serviceAreas';
 import {PRODUCT_PRICING, formatUsd, getPickupPricing} from '~/config/pricing';
@@ -91,12 +89,9 @@ export default function BookPickup() {
   const [match, setMatch] = useState<ServiceZip | null>(
     () => findServiceZip(initialZip) ?? null,
   );
-  const areaParam = params.get('area');
-  const area: ServiceAreaId | null =
-    match?.area ??
-    (!initialZip && SERVICE_AREAS.some((a) => a.id === areaParam)
-      ? (areaParam as ServiceAreaId)
-      : null);
+  // Only a checked zip selects a pickup. Older ?area= links must also enter
+  // a zip before booking.
+  const area = match?.area ?? null;
   const served = area ? getServiceArea(area).status === 'served' : false;
   const pickup = area && served ? getPickupPricing(area) : undefined;
   const pickupVariant = pickup ? variants[pickup.handle] : undefined;
@@ -156,7 +151,8 @@ export default function BookPickup() {
                 )}
                 {pickupVariant?.availableForSale ? (
                   <PickupSteps
-                    key={pickup.handle}
+                    key={pickup.handle + '-' + (match?.zip ?? '')}
+                    zip={match?.zip}
                     mainVariant={pickupVariant}
                     feeVariants={feeVariants}
                     pickupPrice={pickup.price}
