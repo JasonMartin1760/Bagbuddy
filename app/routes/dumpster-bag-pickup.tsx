@@ -169,7 +169,7 @@ export default function DumpsterBagPickupLanding() {
             <li>
               <LiteIcon name="truck" />
               <h3>We pick it up</h3>
-              <p>From your driveway or alley.</p>
+              <p>We lift it with our crane truck from your driveway or alley.</p>
             </li>
           </ol>
         </div>
