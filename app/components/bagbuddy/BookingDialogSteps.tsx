@@ -1,6 +1,9 @@
 import type {MouseEventHandler, ReactNode} from 'react';
 import {DialogBack} from '~/components/bagbuddy/DialogBack';
 
+export const REFUND_NOTE =
+  'Full refund if you cancel before the truck arrives.';
+
 /** Readable extra-charge question shared by the home and landing booking flows. */
 export function BookingQuestion({
   titleId,
@@ -83,6 +86,7 @@ export function BookingLastCheck({
         />
         <span>The dumpster bag has no hazardous materials in it.</span>
       </label>
+      <p className="bb-fees-step__refund">{REFUND_NOTE}</p>
       <div className="bb-fees-step__actions">{checkout}</div>
       <p className="bb-pickup-steps__allowed">
         <a
