@@ -3029,3 +3029,24 @@ body {
     align-self: start;
   }
 }
+
+/* Policy pages: separate each section above its heading and keep the
+   heading close to the text that follows it. */
+.policy__body {
+  font-family: var(--bb-font-body);
+}
+.policy__body h2 {
+  font-family: var(--bb-font-heading);
+  margin: 1.75rem 0 0.375rem;
+}
+.policy__body h2:first-child {
+  margin-top: 0;
+}
+.policy__body p {
+  font-family: var(--bb-font-body);
+  margin: 0 0 0.75rem;
+}
+.policy__body > p:last-child,
+.policy__body > div:last-child > p:last-child {
+  margin-bottom: 0;
+}
