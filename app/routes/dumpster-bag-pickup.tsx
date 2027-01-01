@@ -3,6 +3,7 @@ import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/dumpster-bag-pickup';
 import {AllowedLists, BulletList} from '~/components/bagbuddy/InfoBlocks';
 import {LiteAccordion, LiteIcon} from '~/components/bagbuddy/Compact';
+import {REFUND_NOTE} from '~/components/bagbuddy/BookingDialogSteps';
 import {ContactSheet} from '~/components/ContactSheet';
 import {SITE, phoneHref} from '~/config/site';
 import {
@@ -244,7 +245,7 @@ export default function DumpsterBagPickupLanding() {
             <a
               className="bb-btn bb-btn--yellow bb-btn--lg"
               href={`#${CHECKOUT_ID}`}
-              onClick={scrollToCheckout}
+              onClick={openBooking}
             >
               Book pickup
               {PICKUP.price !== null ? ' — ' + formatUsd(PICKUP.price) : null}
@@ -299,16 +300,16 @@ function BookPickupStart({
       startLabel={`Book pickup${priceLabel}`}
       submitLabel="Continue to checkout"
       intro={PICKUP_FEES_INTRO}
+      afterStart={<p className="bb-landing__refund">{REFUND_NOTE}</p>}
     />
   );
 }
 
-function scrollToCheckout(event: MouseEvent<HTMLAnchorElement>) {
-  const section = document.getElementById(CHECKOUT_ID);
-  if (!section) return;
+function openBooking(event: MouseEvent<HTMLAnchorElement>) {
+  const button = document
+    .getElementById(CHECKOUT_ID)
+    ?.querySelector<HTMLButtonElement>('.bb-buy > button');
+  if (!button || button.disabled) return;
   event.preventDefault();
-  section.scrollIntoView({behavior: 'smooth', block: 'start'});
-  section
-    .querySelector<HTMLButtonElement>('.bb-buy button')
-    ?.focus({preventScroll: true});
+  button.click();
 }

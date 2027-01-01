@@ -3003,3 +3003,29 @@ body {
   display: flex;
   width: 100%;
 }
+
+.bb-landing--lite .bb-landing__refund {
+  color: rgb(255 255 255 / 0.82);
+  font-family: var(--bb-font-body);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0.45rem 0 0;
+  text-align: center;
+}
+
+.bb-fees-step .bb-fees-step__inner--check > p.bb-fees-step__refund {
+  color: var(--bb-muted);
+  font-family: var(--bb-font-body);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+  text-align: center;
+}
+
+@media (min-width: 48em) {
+  .bb-landing--lite .bb-landing__book-top > .bb-landing__call {
+    align-self: start;
+  }
+}
